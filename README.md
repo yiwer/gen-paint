@@ -84,6 +84,6 @@ for (const ink of ['#164366', '#FF805E']) {
 - `npm ci` 后运行 `npm run test:types`。使用 `npm run build:engine` 从锁定依赖及[对象释放修正](tools/hb-lifetime.mjs)重建随包[引擎与许可](src/vendor/NOTICE.txt)，`npm run build:schemas` 更新 0.2 至 0.7 的 JSON Schema。生成物可离线使用。
 - [基础合规](spec/conformance.md)、[出版合规](spec/publication.md#验证)、[编辑出版合规](spec/editorial.md#验证)与[动态合规](conformance/README.md)解释 Python、浏览器与原生塑形验证。`node conformance/bench.mjs` 在独立进程对十个案例测量首次及预热后的准备、合成和 SVG 编码。`node conformance/large-view.mjs` 单测一万行数据视图。
 - `npm run test:links` 检查全部 Markdown 链接：只允许相对路径，目标须是仓库内的文件，带锚点时标题必须存在。
-- 设计依据见[术语表](GLOSSARY.md)、[内核架构](docs/architecture.md)与[契约审查](docs/review.md)。0.7 之后的画布内核建模方向见[画布内核建模提案](docs/canvas-model.md)，工单流程见[本地工单](docs/agents/issue-tracker.md)。
+- 设计依据见[术语表](GLOSSARY.md)、[内核架构](docs/architecture.md)与[契约审查](docs/review.md)。0.7 之后的画布内核建模方向见[画布内核建模提案](docs/canvas-model.md)，与主流画布系统的差异见[冲突梳理](docs/canvas-conflicts.md)，工单流程见[本地工单](docs/agents/issue-tracker.md)。
 
 **边界**　0.7 是工作草案。单个视图按一个标量分组，支持 count、sum、min、max。自动高度限已知列宽的横排故事，按行带拆分要求各列同一行高。每个 flow 有一个连续正文，在段内回退。约束为有向无环的双轴定位。混合竖排需显式标注，侧排使用可打印 ASCII，纵中横限 1 至 4 个数字。支持限定的 OpenType、PNG 与基线 JPEG。未覆盖全书优化、注音与脚注、完整 Unicode 和 Google CEL、可搜索文字 PDF、ICC、专色或 PDF/X。

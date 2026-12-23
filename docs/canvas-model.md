@@ -1,6 +1,6 @@
 # 画布内核建模提案 · 元素、容器、布局与属性
 
-状态为 0.7 之后的设计评审稿。本文中的新名称用于定义语义，不能直接传给 0.7。现行行为以[版本矩阵](../spec/standard.md)、[容器规范](../spec/containers.md)和 [ADR 0001](adr/0001-portable-contracts.md) 为准。
+状态为 0.7 之后的设计评审稿。本文中的新名称用于定义语义，不能直接传给 0.7。现行行为以[版本矩阵](../spec/standard.md)、[容器规范](../spec/containers.md)和 [ADR 0001](adr/0001-portable-contracts.md) 为准。与主流画布系统的逐项差异和适配结论见[主流 Canvas 冲突梳理](canvas-conflicts.md)。
 
 ## 1　把画布当成可编辑的空间
 
@@ -146,4 +146,3 @@ devicePoint = backingScale × camera × localToPage × localPoint
 **建议落地顺序。** 先固定 0.7 求值错误次序并修复样例共享状态。随后以只读 Canvas 后端验证透明组、裁剪、轮廓、图片和分窗。再抽出可复用的测量接口，增加有界 content、百分比、封顶和 wrap。最后扩充变换协议与编辑回写。各阶段都需旧版回归、负向量、跨后端像素采样和预算验证。
 
 参考 [Canvas 变换](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setTransform)、[逐操作透明度](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalAlpha)、[Fabric 坐标平面](https://www.fabricjs.com/docs/transformations/)、[Konva 隔离组](https://konvajs.org/docs/groups_and_layers/Isolated_Groups.html)、[Konva 变换手柄](https://konvajs.org/docs/select_and_transform/Basic_demo.html)。
-

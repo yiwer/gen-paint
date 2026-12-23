@@ -10,3 +10,5 @@ __pycache__/
 .env.*
 .DS_Store
 Thumbs.db
+.scratch/canvas-conflicts/_src/
+.scratch/canvas-conflicts/_raw/
