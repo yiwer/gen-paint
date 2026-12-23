@@ -1,0 +1,51 @@
+{
+  "version": "design/0.1",
+  "expression": "cel-core/0.1",
+  "schema": {
+    "version":"types/0.1",
+    "root":{"record":{
+      "edition":{"id":"Edition"},
+      "art":{"key":{"id":"Edition"},"map":{"record":{"name":"string","number":"string","opacity":"int"}},"max":12},
+      "marker":{"record":{"anchorX":"int","diameter":"int"}}
+    }}
+  },
+  "outputs": [
+    {
+      "id": "frieze",
+      "width": 3040000,
+      "height": 1000000,
+      "layout": {
+        "kind": "windows",
+        "windows": [[0,0,1000000,1000000],[1020000,0,1000000,1000000],[2040000,0,1000000,1000000]]
+      },
+      "body": {
+        "id": "scene",
+        "kind": "group",
+        "children": [
+          {
+            "id": "horizon",
+            "kind": "rect",
+            "x": 0,
+            "y": 0,
+            "width": 3040000,
+            "height": 1000000,
+            "fill": {"kind":"linear","x1":0,"x2":3040000,"from":"#001848","to":"#FF7828"}
+          },
+          {
+            "id": "orbits",
+            "kind": "group",
+            "children": [
+              {"id":"arc","kind":"circle","cx":1890000,"cy":500000,"r":490000,"fill":"#FBF7D8"},
+              {"id":"orb","kind":"circle","cx":2160000,"cy":420000,"r":310000,"fill":"#292448"}
+            ],
+            "opacity": {"cel":"root.art[root.edition].opacity"}
+          },
+          {"id":"festival","kind":"label","x":90000,"y":240000,"unit":28000,"text":{"cel":"root.art[root.edition].name"},"fill":"#FFF9E9"},
+          {"id":"number","kind":"label","x":2490000,"y":590000,"unit":34000,"text":{"cel":"root.art[root.edition].number"},"fill":"#182427"},
+          {"id":"line","kind":"rect","x":0,"y":765000,"width":3040000,"height":4000,"fill":"#FFF9E9"},
+          {"id":"marker","kind":"circle","cx":{"cel":"root.marker.anchorX"},"cy":500000,"r":{"cel":"root.marker.diameter / 2"},"fill":"#FFFFFF"}
+        ]
+      }
+    }
+  ]
+}

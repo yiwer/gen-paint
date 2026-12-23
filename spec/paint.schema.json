@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:graphic-design:paint:0.1",
+  "title": "paint/0.1",
+  "$comment": "Also require x1 < x2, <= 200000 ops across all pages and <= 32 nested op levels. See paint.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "pages"],
+  "properties": {
+    "version": { "const": "paint/0.1" },
+    "pages": {
+      "type": "array", "minItems": 1, "maxItems": 512,
+      "items": { "$ref": "#/$defs/page" }
+    }
+  },
+  "$defs": {
+    "page": {
+      "type": "object", "additionalProperties": false,
+      "required": ["width", "height", "ops"],
+      "properties": {
+        "width": { "$ref": "#/$defs/size" },
+        "height": { "$ref": "#/$defs/size" },
+        "ops": { "$ref": "#/$defs/ops" }
+      }
+    },
+    "size": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+    "coord": { "type": "integer", "minimum": -10000000, "maximum": 10000000 },
+    "color": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+    "fill": {
+      "oneOf": [
+        { "$ref": "#/$defs/color" },
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["kind", "x1", "x2", "from", "to"],
+          "properties": {
+            "kind": { "const": "linear" },
+            "x1": { "$ref": "#/$defs/coord" },
+            "x2": { "$ref": "#/$defs/coord" },
+            "from": { "$ref": "#/$defs/color" },
+            "to": { "$ref": "#/$defs/color" }
+          }
+        }
+      ]
+    },
+    "ops": {
+      "type": "array", "maxItems": 200000,
+      "items": {
+        "type": "object",
+        "required": ["op"],
+        "properties": { "op": { "enum": ["rect", "circle", "layer", "clip"] } },
+        "allOf": [
+          { "if": { "properties": { "op": { "const": "rect" } } }, "then": { "$ref": "#/$defs/rect" } },
+          { "if": { "properties": { "op": { "const": "circle" } } }, "then": { "$ref": "#/$defs/circle" } },
+          { "if": { "properties": { "op": { "const": "layer" } } }, "then": { "$ref": "#/$defs/layer" } },
+          { "if": { "properties": { "op": { "const": "clip" } } }, "then": { "$ref": "#/$defs/clip" } }
+        ]
+      }
+    },
+    "rect": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "x", "y", "width", "height", "fill"],
+      "properties": {
+        "op": { "const": "rect" },
+        "x": { "$ref": "#/$defs/coord" },
+        "y": { "$ref": "#/$defs/coord" },
+        "width": { "$ref": "#/$defs/size" },
+        "height": { "$ref": "#/$defs/size" },
+        "fill": { "$ref": "#/$defs/fill" }
+      }
+    },
+    "circle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "cx", "cy", "r", "fill"],
+      "properties": {
+        "op": { "const": "circle" },
+        "cx": { "$ref": "#/$defs/coord" },
+        "cy": { "$ref": "#/$defs/coord" },
+        "r": { "$ref": "#/$defs/size" },
+        "fill": { "$ref": "#/$defs/fill" }
+      }
+    },
+    "layer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "opacity", "ops"],
+      "properties": {
+        "op": { "const": "layer" },
+        "opacity": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "ops": { "$ref": "#/$defs/ops" }
+      }
+    },
+    "clip": {
+      "type": "object", "additionalProperties": false,
+      "required": ["op", "x", "y", "width", "height", "ops"],
+      "properties": {
+        "op": { "const": "clip" },
+        "x": { "$ref": "#/$defs/coord" },
+        "y": { "$ref": "#/$defs/coord" },
+        "width": { "$ref": "#/$defs/size" },
+        "height": { "$ref": "#/$defs/size" },
+        "ops": { "$ref": "#/$defs/ops" }
+      }
+    }
+  }
+}

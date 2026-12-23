@@ -1,0 +1,260 @@
+{
+  "network": {
+    "stops": {
+      "s01": {
+        "name": "海湾艺术中心公交首末站",
+        "road": "云帆路",
+        "metro": false
+      },
+      "s02": {
+        "name": "海湾文化广场",
+        "road": "云帆路",
+        "metro": false
+      },
+      "s03": {
+        "name": "云帆地铁站",
+        "road": "海天大道",
+        "metro": true
+      },
+      "s04": {
+        "name": "星港花园",
+        "road": "海天大道",
+        "metro": false
+      },
+      "s05": {
+        "name": "白鹭湿地公园",
+        "road": "湿地路",
+        "metro": false
+      },
+      "s06": {
+        "name": "海洋科技馆",
+        "road": "望海路",
+        "metro": false
+      },
+      "s07": {
+        "name": "国际会展中心东",
+        "road": "展城路",
+        "metro": true
+      },
+      "s08": {
+        "name": "滨海图书馆",
+        "road": "阅海路",
+        "metro": false
+      },
+      "s09": {
+        "name": "海岸音乐厅",
+        "road": "星河路",
+        "metro": false
+      },
+      "s10": {
+        "name": "清风中学",
+        "road": "星河路",
+        "metro": false
+      },
+      "s11": {
+        "name": "南湾体育中心",
+        "road": "体育路",
+        "metro": false
+      },
+      "s12": {
+        "name": "海湾大学南门",
+        "road": "学府大道",
+        "metro": true
+      },
+      "s13": {
+        "name": "海天大桥西",
+        "road": "滨河路",
+        "metro": false
+      },
+      "s15": {
+        "name": "书香公园",
+        "road": "阅海路",
+        "metro": false
+      },
+      "s16": {
+        "name": "蓝湾美术馆",
+        "road": "丹青路",
+        "metro": false
+      },
+      "s17": {
+        "name": "城市规划展览馆",
+        "road": "海天大道",
+        "metro": false
+      },
+      "s18": {
+        "name": "星港地铁站",
+        "road": "海天大道",
+        "metro": true
+      },
+      "s19": {
+        "name": "海滨公园东门",
+        "road": "望海路",
+        "metro": false
+      },
+      "s20": {
+        "name": "海湾码头",
+        "road": "望海路",
+        "metro": false
+      },
+      "s21": {
+        "name": "海湾医院",
+        "road": "健康路",
+        "metro": false
+      }
+    },
+    "lines": {
+      "M326": {
+        "number": 326
+      }
+    },
+    "patterns": {
+      "M326-loop": {
+        "lineId": "M326",
+        "visits": [
+          {
+            "id": "v01",
+            "seq": 1,
+            "stopId": "s01"
+          },
+          {
+            "id": "v02",
+            "seq": 2,
+            "stopId": "s02"
+          },
+          {
+            "id": "v03",
+            "seq": 3,
+            "stopId": "s03"
+          },
+          {
+            "id": "v04",
+            "seq": 4,
+            "stopId": "s04"
+          },
+          {
+            "id": "v05",
+            "seq": 5,
+            "stopId": "s05"
+          },
+          {
+            "id": "v06",
+            "seq": 6,
+            "stopId": "s06"
+          },
+          {
+            "id": "v07",
+            "seq": 7,
+            "stopId": "s07"
+          },
+          {
+            "id": "v08",
+            "seq": 8,
+            "stopId": "s08"
+          },
+          {
+            "id": "v09",
+            "seq": 9,
+            "stopId": "s09"
+          },
+          {
+            "id": "v10",
+            "seq": 10,
+            "stopId": "s10"
+          },
+          {
+            "id": "v11",
+            "seq": 11,
+            "stopId": "s11"
+          },
+          {
+            "id": "v12",
+            "seq": 12,
+            "stopId": "s12"
+          },
+          {
+            "id": "v13",
+            "seq": 13,
+            "stopId": "s13"
+          },
+          {
+            "id": "v14",
+            "seq": 14,
+            "stopId": "s08"
+          },
+          {
+            "id": "v15",
+            "seq": 15,
+            "stopId": "s15"
+          },
+          {
+            "id": "v16",
+            "seq": 16,
+            "stopId": "s16"
+          },
+          {
+            "id": "v17",
+            "seq": 17,
+            "stopId": "s17"
+          },
+          {
+            "id": "v18",
+            "seq": 18,
+            "stopId": "s18"
+          },
+          {
+            "id": "v19",
+            "seq": 19,
+            "stopId": "s19"
+          },
+          {
+            "id": "v20",
+            "seq": 20,
+            "stopId": "s20"
+          },
+          {
+            "id": "v21",
+            "seq": 21,
+            "stopId": "s21"
+          },
+          {
+            "id": "v22",
+            "seq": 22,
+            "stopId": "s03"
+          },
+          {
+            "id": "v23",
+            "seq": 23,
+            "stopId": "s02"
+          },
+          {
+            "id": "v24",
+            "seq": 24,
+            "stopId": "s01"
+          }
+        ]
+      }
+    }
+  },
+  "operations": {
+    "byPattern": {
+      "M326-loop": {
+        "first": "06:20",
+        "last": "22:40",
+        "fareYuan": 3
+      }
+    },
+    "hotline": "12328"
+  },
+  "installation": {
+    "patternId": "M326-loop",
+    "visitId": "v14",
+    "area": "模拟样张_海湾新区",
+    "facing": "南",
+    "sheet": 1,
+    "sheets": 1
+  },
+  "format": {
+    "widthUm": 195000,
+    "heightUm": 920000
+  }
+}

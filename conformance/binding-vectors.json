@@ -1,0 +1,42 @@
+{
+  "version":"binding-vectors/0.4",
+  "design":{
+    "version":"design/0.4","expression":"cel-core/0.2","resources":{},
+    "schema":{"version":"types/0.1","root":{"record":{
+      "cols":"int","list":{"list":{"record":{"id":"string","n":"int"}},"max":12}
+    }}},
+    "outputs":[{
+      "id":"cards","width":203,"height":90,
+      "repeat":{"list":{"cel":"root.list"},"as":"row","key":{"cel":"row.id"},
+                "where":{"cel":"row.n >= 0"},"meta":"pos"},
+      "layout":{"kind":"grid","columns":{"cel":"root.cols"},"rows":1,"gap":[2,0],"padding":[1,0,1,0]},
+      "body":{"id":"values","kind":"let","bindings":[
+        {"as":"rank","value":{"cel":"pos.index + 1"}},
+        {"as":"amount","value":{"cel":"rank + pos.sourceIndex + row.n"}}
+      ],"body":{"kind":"rect","id":"cell","x":0,"y":0,"width":{"cel":"box.width"},
+        "height":{"cel":"amount"},"fill":{"cel":"page.even ? '#0000FF' : pos.first ? '#FF0000' : '#00FF00'"}}},
+      "empty":{"id":"none","kind":"rect","x":0,"y":0,"width":{"cel":"box.width"},"height":1,"fill":"#333333"}
+    }]
+  },
+  "data":{"cols":2,"list":[{"id":"A","n":4},{"id":"B","n":-1},{"id":"C","n":7},{"id":"D","n":9}]},
+  "expected":[
+    [0,"A",1,100,5,"#FF0000"],
+    [0,"C",103,99,11,"#00FF00"],
+    [1,"D",1,100,15,"#0000FF"]
+  ],
+  "failures":[
+    ["/data/list/1/id","A","evaluate","DUPLICATE_OCCURRENCE","/outputs/0/repeat/key",1],
+    ["/data/cols",0,"evaluate","PROPERTY_RANGE","/outputs/0/layout/columns"],
+    ["/data/list/2/n",91,"layout","OVERFLOW","/outputs/0/body/body",2],
+    ["/design/outputs/0/repeat/where/cel","pos.first","compile","EXPR_TYPE","/outputs/0/repeat/where/cel"],
+    ["/design/outputs/0/layout/columns/cel","box.width","compile","EXPR_TYPE","/outputs/0/layout/columns/cel"],
+    ["/design/outputs/0/empty/width/cel","row.n","compile","EXPR_TYPE","/outputs/0/empty/width/cel"],
+    ["/design/outputs/0/body/bindings/0/value/cel","amount","compile","EXPR_TYPE","/outputs/0/body/bindings/0/value/cel"],
+    ["/design/outputs/0/body/bindings/1/as","rank","compile","SCOPE","/outputs/0/body/bindings/1/as"],
+    ["/design/outputs/0/body/body/height/cel","string(rank)","compile","BINDING_TYPE","/outputs/0/body/body/height"],
+    ["/design/outputs/0/body/body/height/cel","row.n == 7 ? 0 : 1","evaluate","PROPERTY_RANGE","/outputs/0/body/body/height",2],
+    ["/design/outputs/0/body/body/height/cel","root.list[10].n","evaluate","LIST_INDEX","/outputs/0/body/body/height/cel",0],
+    ["/design/outputs/0/body/body/height",0,"compile","LITERAL","/outputs/0/body/body/height"],
+    ["/design/expression","cel-core/0.1","compile","UNSUPPORTED_VERSION","/expression"]
+  ]
+}

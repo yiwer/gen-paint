@@ -1,0 +1,779 @@
+{
+  "version": "design/0.2",
+  "expression": "cel-core/0.1",
+  "schema": {
+    "version": "types/0.1",
+    "root": {
+      "record": {
+        "edition": {
+          "id": "Edition"
+        },
+        "issues": {
+          "key": {
+            "id": "Edition"
+          },
+          "map": {
+            "record": {
+              "photo": "string",
+              "title": "string",
+              "copy": "string",
+              "intro": "string",
+              "accent": "string"
+            }
+          },
+          "max": 12
+        }
+      }
+    }
+  },
+  "resources": {
+    "han": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/han.ttf",
+      "sha256": "bd04fe1776c5cdfbccfbdfce22da869d7089558a006acdbd6166a916b729747d"
+    },
+    "latin": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/latin.ttf",
+      "sha256": "3f927b7b801d4e9ea73616597dbd48d57c2ef1620bc6d2397505d53471f336de"
+    },
+    "arabic": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/arabic.ttf",
+      "sha256": "90ecd1b8805dbcad57e9dbe0064b519fecc9ace4ffc712dfce8b771b67daadf3"
+    },
+    "coast": {
+      "kind": "image",
+      "mediaType": "image/jpeg",
+      "uri": "assets/coast.jpg",
+      "sha256": "15aef62c926954fe84777e8dc7cb9b91dbf756632149899713289e8ffd867b40"
+    }
+  },
+  "outputs": [
+    {
+      "id": "journal",
+      "width": 210000,
+      "height": 280000,
+      "layout": {
+        "kind": "single"
+      },
+      "background": {
+        "id": "journalPaper",
+        "kind": "rect",
+        "x": 0,
+        "y": 0,
+        "width": 210000,
+        "height": 280000,
+        "fill": "#F5F0E3"
+      },
+      "body": {
+        "id": "journalGroup",
+        "kind": "group",
+        "children": [
+          {
+            "id": "section",
+            "kind": "story",
+            "frames": [
+              [
+                12000,
+                6500,
+                80000,
+                11500
+              ]
+            ],
+            "lineHeight": 11500,
+            "baseline": 7700,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "TIDELINES    /    06",
+                "size": 5100,
+                "fill": "#103D38",
+                "language": "en",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "date",
+            "kind": "story",
+            "frames": [
+              [
+                100000,
+                6500,
+                98000,
+                11500
+              ]
+            ],
+            "lineHeight": 11500,
+            "baseline": 7700,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": "FIELD NOTES      +      OCT 2026",
+                "size": 3150,
+                "fill": "#103D38",
+                "language": "en",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "topRule",
+            "kind": "rect",
+            "x": 12000,
+            "y": 19500,
+            "width": 186000,
+            "height": 310,
+            "fill": "#103D38"
+          },
+          {
+            "id": "headline",
+            "kind": "story",
+            "frames": [
+              [
+                10000,
+                25700,
+                74000,
+                70800
+              ]
+            ],
+            "lineHeight": 35400,
+            "baseline": 29100,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": {
+                  "cel": "root.issues[root.edition].title"
+                },
+                "size": 31700,
+                "fill": "#103D38",
+                "language": "zh-Hans",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "subtitle",
+            "kind": "story",
+            "frames": [
+              [
+                12500,
+                100600,
+                69000,
+                9800
+              ]
+            ],
+            "lineHeight": 9800,
+            "baseline": 6600,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "MOUNTAIN  /  SEA",
+                "size": 5500,
+                "fill": "#DC4828",
+                "language": "en",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "deck",
+            "kind": "story",
+            "frames": [
+              [
+                12500,
+                110400,
+                69000,
+                10000
+              ]
+            ],
+            "lineHeight": 10000,
+            "baseline": 6700,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "城市与自然共生的设计观察",
+                "size": 4380,
+                "fill": "#103D38",
+                "language": "zh",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "shore",
+            "kind": "path",
+            "x": 12500,
+            "y": 128000,
+            "commands": [
+              [
+                "M",
+                0,
+                13000
+              ],
+              [
+                "C",
+                18000,
+                13000,
+                23000,
+                0,
+                38000,
+                8300
+              ],
+              [
+                "Q",
+                44500,
+                12000,
+                51500,
+                8200
+              ]
+            ],
+            "fill": "none",
+            "fillRule": "evenodd",
+            "stroke": {
+              "width": 950,
+              "cap": "round",
+              "join": "round",
+              "color": "#103D38"
+            }
+          },
+          {
+            "id": "essay",
+            "kind": "story",
+            "frames": [
+              [
+                12000,
+                159000,
+                89000,
+                93200
+              ],
+              [
+                109000,
+                159000,
+                89000,
+                93200
+              ]
+            ],
+            "lineHeight": 7100,
+            "baseline": 4850,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": {
+                  "cel": "root.issues[root.edition].copy"
+                },
+                "size": 3670,
+                "fill": "#152F2D",
+                "language": "zh-Hans",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              },
+              {
+                "text": {
+                  "cel": "root.issues[root.edition].intro"
+                },
+                "size": 3650,
+                "fill": "#103D38",
+                "language": "en",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              },
+              {
+                "text": "Les lettres suivent les courbes de la côte. De loin, la mer et le ciel ont la même couleur. Au bord de l’eau, une ligne blanche marque le passage de la vague. Entre les rochers, le vent dessine encore des signes que la marée effacera.\n",
+                "size": 3670,
+                "fill": "#152F2D",
+                "language": "fr",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              },
+              {
+                "text": "مِنَ الجَبَلِ إِلَى البَحْرِ\n",
+                "size": 4180,
+                "fill": "#DC4828",
+                "language": "ar",
+                "fonts": [
+                  "arabic",
+                  "latin",
+                  "han"
+                ]
+              },
+              {
+                "text": "على امتداد الساحل، يلتقي ضوء الصباح بالماء. نقرأ المكان من خلال الخطوط التي يرسمها الموج على الرمل.\n",
+                "size": 3900,
+                "fill": "#152F2D",
+                "language": "ar",
+                "fonts": [
+                  "arabic",
+                  "latin",
+                  "han"
+                ]
+              },
+              {
+                "text": "「潮汐」专题特刊  /  十月开放，免费预约。\n",
+                "size": 3650,
+                "fill": "#152F2D",
+                "language": "zh",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              },
+              {
+                "text": "TIDELINES 06   /   البحر والمدينة",
+                "size": 3700,
+                "fill": "#103D38",
+                "language": "ar",
+                "fonts": [
+                  "arabic",
+                  "latin",
+                  "han"
+                ]
+              }
+            ],
+            "figures": [
+              {
+                "image": {
+                  "id": "plate",
+                  "kind": "image",
+                  "x": 84000,
+                  "y": 26000,
+                  "width": 114000,
+                  "height": 155000,
+                  "asset": {
+                    "cel": "root.issues[root.edition].photo"
+                  },
+                  "fit": "cover"
+                },
+                "gutter": [
+                  5000,
+                  0,
+                  5000,
+                  6000
+                ]
+              }
+            ]
+          },
+          {
+            "id": "footRule",
+            "kind": "rect",
+            "x": 12000,
+            "y": 258000,
+            "width": 186000,
+            "height": 310,
+            "fill": "#103D38"
+          },
+          {
+            "id": "sun",
+            "kind": "path",
+            "x": 64700,
+            "y": 125000,
+            "commands": [
+              [
+                "M",
+                0,
+                13500
+              ],
+              [
+                "C",
+                0,
+                6040,
+                6040,
+                0,
+                13500,
+                0
+              ],
+              [
+                "C",
+                20960,
+                0,
+                27000,
+                6040,
+                27000,
+                13500
+              ],
+              [
+                "C",
+                27000,
+                20960,
+                20960,
+                27000,
+                13500,
+                27000
+              ],
+              [
+                "C",
+                6040,
+                27000,
+                0,
+                20960,
+                0,
+                13500
+              ],
+              [
+                "Z"
+              ],
+              [
+                "M",
+                5400,
+                13500
+              ],
+              [
+                "Q",
+                13500,
+                6550,
+                21600,
+                13500
+              ],
+              [
+                "Q",
+                13500,
+                20450,
+                5400,
+                13500
+              ],
+              [
+                "Z"
+              ]
+            ],
+            "fill": {
+              "cel": "root.issues[root.edition].accent"
+            },
+            "fillRule": "evenodd"
+          },
+          {
+            "id": "credits",
+            "kind": "story",
+            "frames": [
+              [
+                12000,
+                261000,
+                152000,
+                11500
+              ]
+            ],
+            "lineHeight": 11500,
+            "baseline": 7250,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "PACIFIC COAST     /     PHOTOGRAPH BY JON SULLIVAN",
+                "size": 2900,
+                "fill": "#103D38",
+                "language": "en",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "folio",
+            "kind": "story",
+            "frames": [
+              [
+                176000,
+                261000,
+                22000,
+                11500
+              ]
+            ],
+            "lineHeight": 11500,
+            "baseline": 7500,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": "01",
+                "size": 4800,
+                "fill": "#DC4828",
+                "language": "en",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "diptych",
+      "width": 320000,
+      "height": 125000,
+      "layout": {
+        "kind": "windows",
+        "windows": [
+          [
+            0,
+            0,
+            158000,
+            125000
+          ],
+          [
+            162000,
+            0,
+            158000,
+            125000
+          ]
+        ]
+      },
+      "background": {
+        "id": "diptychPaper",
+        "kind": "rect",
+        "x": 0,
+        "y": 0,
+        "width": 320000,
+        "height": 125000,
+        "fill": "#103D38"
+      },
+      "body": {
+        "id": "diptychGroup",
+        "kind": "group",
+        "children": [
+          {
+            "id": "ocean",
+            "kind": "image",
+            "x": 186000,
+            "y": 0,
+            "width": 134000,
+            "height": 125000,
+            "asset": {
+              "cel": "root.issues[root.edition].photo"
+            },
+            "fit": "cover"
+          },
+          {
+            "id": "opening",
+            "kind": "story",
+            "frames": [
+              [
+                11000,
+                5000,
+                133000,
+                12000
+              ]
+            ],
+            "lineHeight": 12000,
+            "baseline": 8400,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "TIDELINES     /     PUBLIC PROGRAMME",
+                "size": 3650,
+                "fill": "#F5F0E3",
+                "language": "en",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "call",
+            "kind": "story",
+            "frames": [
+              [
+                10000,
+                23700,
+                156000,
+                29600
+              ]
+            ],
+            "lineHeight": 29600,
+            "baseline": 21800,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "风从海上来",
+                "size": 21400,
+                "fill": "#F5F0E3",
+                "language": "zh",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "callArabic",
+            "kind": "story",
+            "frames": [
+              [
+                10000,
+                54700,
+                144000,
+                24500
+              ]
+            ],
+            "lineHeight": 24500,
+            "baseline": 16100,
+            "direction": "rtl",
+            "align": "end",
+            "spans": [
+              {
+                "text": "المدينة والبحر  2026",
+                "size": 15100,
+                "fill": "#F5F0E3",
+                "language": "ar",
+                "fonts": [
+                  "arabic",
+                  "latin",
+                  "han"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tide",
+            "kind": "path",
+            "x": 12000,
+            "y": 68500,
+            "commands": [
+              [
+                "M",
+                0,
+                25500
+              ],
+              [
+                "C",
+                55000,
+                4500,
+                85000,
+                47000,
+                145000,
+                21700
+              ],
+              [
+                "C",
+                202000,
+                0,
+                224000,
+                42500,
+                296000,
+                4000
+              ]
+            ],
+            "fill": "none",
+            "fillRule": "evenodd",
+            "stroke": {
+              "width": 3750,
+              "cap": "round",
+              "join": "round",
+              "color": "#DC4828"
+            }
+          },
+          {
+            "id": "entry",
+            "kind": "story",
+            "frames": [
+              [
+                12000,
+                105000,
+                133000,
+                13000
+              ]
+            ],
+            "lineHeight": 13000,
+            "baseline": 8700,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "10 / 2026      艺术馆入口     +     FREE ENTRY",
+                "size": 4200,
+                "fill": "#F5F0E3",
+                "language": "zh",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vertical",
+            "kind": "story",
+            "frames": [
+              [
+                166000,
+                7000,
+                15000,
+                70000
+              ]
+            ],
+            "lineHeight": 15000,
+            "baseline": 7500,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "「山海之间」",
+                "size": 7550,
+                "fill": "#F5F0E3",
+                "language": "zh-Hans",
+                "fonts": [
+                  "latin",
+                  "han",
+                  "arabic"
+                ]
+              }
+            ],
+            "writingMode": "vertical-rl"
+          }
+        ]
+      }
+    }
+  ]
+}

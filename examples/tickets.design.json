@@ -1,0 +1,109 @@
+{
+  "version": "design/0.1",
+  "expression": "cel-core/0.1",
+  "schema": {
+    "version": "types/0.1",
+    "root": {
+      "record": {
+        "events": {
+          "key": {"id":"Event"},
+          "map": {"record":{"titles":{"map":"string","key":"string","max":8},"ink":"string"}},
+          "max": 32
+        },
+        "tickets": {
+          "list": {
+            "record": {
+              "id": "string",
+              "eventId": {"id":"Event"},
+              "lang": "string",
+              "vip": "bool",
+              "tags": {"list":{"record":{"key":"string","open":"bool"}},"max":6}
+            }
+          },
+          "max": 400
+        }
+      }
+    }
+  },
+  "outputs": [
+    {
+      "id": "edition",
+      "width": 210000,
+      "height": 148000,
+      "layout": {"kind":"grid","columns":2,"rows":2,"padding":[7000,7000,7000,7000],"gap":[4000,4000]},
+      "repeat": {"list":"root.tickets","as":"t","key":"t.id"},
+      "background": {"id":"stock","kind":"rect","x":0,"y":0,"width":210000,"height":148000,"fill":"#F0EDDE"},
+      "body": {
+        "id": "ticket",
+        "kind": "group",
+        "children": [
+          {
+            "id": "ground",
+            "kind": "rect",
+            "x": 0,
+            "y": 0,
+            "width": {"cel":"box.width"},
+            "height": {"cel":"box.height"},
+            "fill": {"cel":"root.events[t.eventId].ink"}
+          },
+          {
+            "id": "stamp",
+            "kind": "group",
+            "children": [
+              {"id":"orbit","kind":"circle","cx":74300,"cy":22100,"r":17200,"fill":"#182427"},
+              {"id":"flare","kind":"circle","cx":62400,"cy":22100,"r":12900,"fill":"#FFF9E9"}
+            ],
+            "opacity": 740
+          },
+          {
+            "id": "name",
+            "kind": "label",
+            "x": 5000,
+            "y": 20000,
+            "unit": 1450,
+            "text": {
+              "cel": "t.lang in root.events[t.eventId].titles ? root.events[t.eventId].titles[t.lang] : root.events[t.eventId].titles['en']"
+            },
+            "fill": "#182427"
+          },
+          {"id":"pass","kind":"label","x":5000,"y":5000,"unit":670,"text":"FORM / 26","fill":"#182427"},
+          {
+            "id": "vip",
+            "kind": "label",
+            "x": 77800,
+            "y": 20100,
+            "unit": 590,
+            "text": "VIP",
+            "fill": "#FFF9E9",
+            "when": {"cel":"t.vip"}
+          },
+          {"id":"band","kind":"rect","x":0,"y":45000,"width":96000,"height":20000,"fill":"#182427"},
+          {
+            "id": "serial",
+            "kind": "label",
+            "x": 5000,
+            "y": 51500,
+            "unit": 960,
+            "text": {"cel":"t.id"},
+            "fill": "#FFF9E9"
+          },
+          {
+            "kind": "repeat",
+            "id": "zones",
+            "repeat": {"list":"t.tags","as":"tag","key":"tag.key"},
+            "layout": {"axis":"x","step":5600},
+            "body": {
+              "id": "admit",
+              "kind": "rect",
+              "x": 58000,
+              "y": 51600,
+              "width": 3300,
+              "height": 6700,
+              "fill": {"cel":"tag.open ? root.events[t.eventId].ink : '#4A5452'"}
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

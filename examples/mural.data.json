@@ -1,0 +1,8 @@
+{
+  "edition":"summer",
+  "art":{
+    "summer":{"name":"ECHO","number":"06","opacity":650},
+    "fall":{"name":"TIDE","number":"09","opacity":850}
+  },
+  "marker":{"anchorX":1010000,"diameter":60000}
+}

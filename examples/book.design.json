@@ -1,0 +1,151 @@
+{
+  "version": "design/0.1",
+  "expression": "cel-core/0.1",
+  "schema": {
+    "version": "types/0.1",
+    "root": {
+      "record": {
+        "lines": {"list":{"record":{"code":{"id":"Entry"},"title":"string","tone":"string","hot":"bool"}},"max":5000}
+      }
+    }
+  },
+  "outputs": [
+    {
+      "id": "cover",
+      "width": {"cel":"302000 + facts.pages.pages * 50"},
+      "height": 216000,
+      "after": ["pages"],
+      "layout": {"kind":"single"},
+      "body": {
+        "id": "jacket",
+        "kind": "group",
+        "children": [
+          {
+            "id": "wrap",
+            "kind": "rect",
+            "x": 0,
+            "y": 0,
+            "width": {"cel":"box.width"},
+            "height": 216000,
+            "fill": "#182427"
+          },
+          {
+            "id": "binding",
+            "kind": "rect",
+            "x": 151000,
+            "y": 0,
+            "width": {"cel":"facts.pages.pages * 50"},
+            "height": 216000,
+            "fill": "#FF5828"
+          },
+          {
+            "id": "face",
+            "kind": "rect",
+            "x": {"cel":"151000 + facts.pages.pages * 50"},
+            "y": 0,
+            "width": 151000,
+            "height": 216000,
+            "fill": "#92F8D9"
+          },
+          {"id":"disc","kind":"circle","cx":226000,"cy":113000,"r":60000,"fill":"#182427"},
+          {"id":"pulse","kind":"circle","cx":246000,"cy":114000,"r":38000,"fill":"#FF5828"},
+          {"id":"void","kind":"circle","cx":230000,"cy":116000,"r":14000,"fill":"#92F8D9"},
+          {
+            "id": "coverName",
+            "kind": "label",
+            "x": 166000,
+            "y": 15000,
+            "unit": 3330,
+            "text": "CHROMA",
+            "fill": "#182427"
+          },
+          {
+            "id": "category",
+            "kind": "label",
+            "x": 166000,
+            "y": 190000,
+            "unit": 1100,
+            "text": "INDEX / VOL. 04",
+            "fill": "#182427"
+          },
+          {"id":"blurb","kind":"label","x":15000,"y":155000,"unit":1800,"text":"COLOR","fill":"#FFF9E9"},
+          {
+            "id": "blurb2",
+            "kind": "label",
+            "x": 15000,
+            "y": 170000,
+            "unit": 1800,
+            "text": "FIELD GUIDE",
+            "fill": "#FFF9E9"
+          },
+          {
+            "id": "back",
+            "kind": "label",
+            "x": 15000,
+            "y": 194000,
+            "unit": 880,
+            "text": "WEST EDITIONS  /  2026",
+            "fill": "#92F8D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pages",
+      "width": 148000,
+      "height": 210000,
+      "layout": {"kind":"grid","columns":1,"rows":10,"pageMultiple":4,"padding":[8000,26000,8000,8000],"gap":[0,1000]},
+      "repeat": {"list":"root.lines","as":"line","key":"line.code"},
+      "background": {
+        "id": "master",
+        "kind": "group",
+        "children": [
+          {"id":"paper","kind":"rect","x":0,"y":0,"width":148000,"height":210000,"fill":"#FFF9E9"},
+          {
+            "id": "running",
+            "kind": "label",
+            "x": 8000,
+            "y": 8000,
+            "unit": 1440,
+            "text": "FIELD GUIDE",
+            "fill": "#182427"
+          },
+          {"id":"rule","kind":"rect","x":8000,"y":21700,"width":132000,"height":500,"fill":"#182427"}
+        ]
+      },
+      "body": {
+        "id": "row",
+        "kind": "group",
+        "children": [
+          {
+            "id": "swatch",
+            "kind": "rect",
+            "x": 0,
+            "y": 0,
+            "width": 32000,
+            "height": {"cel":"box.height"},
+            "fill": {"cel":"line.tone"}
+          },
+          {
+            "id": "entry",
+            "kind": "label",
+            "x": 40000,
+            "y": 4400,
+            "unit": 1050,
+            "text": {"cel":"line.title"},
+            "fill": "#182427"
+          },
+          {
+            "id": "accent",
+            "kind": "circle",
+            "cx": 126000,
+            "cy": 8000,
+            "r": 2900,
+            "fill": "#FF5828",
+            "when": {"cel":"line.hot"}
+          }
+        ]
+      }
+    }
+  ]
+}

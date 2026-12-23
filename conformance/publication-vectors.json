@@ -1,0 +1,25 @@
+{
+  "version": "publication-vectors/0.2",
+  "fixture": "folio",
+  "story": "essay",
+  "expected": {
+    "pageSizes": [[210000,280000],[158000,125000],[158000,125000]],
+    "imageSize": [960,1280],
+    "lineCount": 20,
+    "firstSlot": [12000,159000,67000,7100],
+    "secondFrameStart": 428,
+    "consumed": 690,
+    "windowShift": 162000
+  },
+  "failures": [
+    ["design","/resources/coast/sha256","0000000000000000000000000000000000000000000000000000000000000000","link","RESOURCE_HASH","/resources/coast/sha256"],
+    ["design","/resources/han/uri","","link","RESOURCE_URI","/resources/han/uri"],
+    ["data","/issues/06/photo","han","evaluate","IMAGE_REFERENCE","/outputs/0/body/children/7/figures/0/image/asset"],
+    ["data","/issues/06/title","山海\n之间\n世界","layout","TEXT_OVERFLOW","/outputs/0/body/children/3/frames"],
+    ["data","/issues/06/title","🌊","layout","GLYPH_UNAVAILABLE","/outputs/0/body/children/3/spans/0/text"],
+    ["design","/outputs/0/body/children/7/spans/0/fonts",["coast"],"compile","FONT_REFERENCE","/outputs/0/body/children/7/spans/0/fonts/0"],
+    ["design","/outputs/0/body/children/7/frames",[[0,0,1000,1000]],"layout","TEXT_OVERFLOW","/outputs/0/body/children/7/frames"],
+    ["design","/outputs/0/body/children/7/figures/0/image/fit","tile","compile","IMAGE_FIT","/outputs/0/body/children/7/figures/0/image/fit"],
+    ["design","/outputs/0/body/children/9/commands/0/0","L","compile","PATH_SEQUENCE","/outputs/0/body/children/9/commands/0"]
+  ]
+}

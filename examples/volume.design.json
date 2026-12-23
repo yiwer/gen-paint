@@ -1,0 +1,833 @@
+{
+  "version": "design/0.3",
+  "expression": "cel-core/0.1",
+  "schema": {
+    "version": "types/0.1",
+    "root": {
+      "record": {
+        "title": "string",
+        "preface": "string",
+        "partOne": "string",
+        "partTwo": "string",
+        "partThree": "string",
+        "partFour": "string"
+      }
+    }
+  },
+  "resources": {
+    "song": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/song.ttf",
+      "sha256": "5edef062dcd06723d9443bd2c3a9a2b355668c498d83cf2c4306aae5861e10b9"
+    },
+    "latin": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/latin.ttf",
+      "sha256": "3f927b7b801d4e9ea73616597dbd48d57c2ef1620bc6d2397505d53471f336de"
+    }
+  },
+  "components": {
+    "RunningHead": {
+      "params": {
+        "index": "string",
+        "tag": "string"
+      },
+      "body": {
+        "id": "running",
+        "kind": "constraints",
+        "children": [
+          {
+            "body": {
+              "id": "stamp",
+              "kind": "story",
+              "frames": "box",
+              "lineHeight": 10000,
+              "baseline": 7100,
+              "direction": "auto",
+              "align": "start",
+              "spans": [
+                {
+                  "text": {
+                    "cel": "props.tag"
+                  },
+                  "size": 2960,
+                  "fill": "#1F2C5C",
+                  "fonts": [
+                    "latin"
+                  ],
+                  "language": "en"
+                }
+              ]
+            },
+            "horizontal": {
+              "start": 0,
+              "size": 88000
+            },
+            "vertical": {
+              "start": 0,
+              "size": 10000
+            }
+          },
+          {
+            "body": {
+              "id": "pageNumber",
+              "kind": "story",
+              "frames": "box",
+              "lineHeight": 10000,
+              "baseline": 7300,
+              "direction": "auto",
+              "align": "end",
+              "spans": [
+                {
+                  "text": {
+                    "cel": "props.index"
+                  },
+                  "size": 4700,
+                  "fill": "#B93626",
+                  "fonts": [
+                    "latin"
+                  ],
+                  "language": "en"
+                }
+              ]
+            },
+            "horizontal": {
+              "end": 0,
+              "size": 20500
+            },
+            "vertical": {
+              "start": 0,
+              "size": 10000
+            }
+          },
+          {
+            "body": {
+              "kind": "rect",
+              "id": "rule",
+              "x": 0,
+              "y": 0,
+              "width": {
+                "cel": "box.width"
+              },
+              "height": 330,
+              "fill": "#1F2C5C"
+            },
+            "horizontal": {
+              "start": 0,
+              "end": 0
+            },
+            "vertical": {
+              "end": 0,
+              "size": 330
+            }
+          }
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "id": "cover",
+      "after": [
+        "inside"
+      ],
+      "width": {
+        "cel": "240000 + facts.inside.pages * 80"
+      },
+      "height": 170000,
+      "layout": {
+        "kind": "single"
+      },
+      "body": {
+        "kind": "group",
+        "id": "jacket",
+        "children": [
+          {
+            "kind": "rect",
+            "id": "jacketPaper",
+            "x": 0,
+            "y": 0,
+            "width": {
+              "cel": "box.width"
+            },
+            "height": {
+              "cel": "box.height"
+            },
+            "fill": "#163E9D"
+          },
+          {
+            "kind": "rect",
+            "id": "spine",
+            "x": 120000,
+            "y": 0,
+            "width": {
+              "cel": "facts.inside.pages * 80"
+            },
+            "height": {
+              "cel": "box.height"
+            },
+            "fill": "#B93626"
+          },
+          {
+            "kind": "rect",
+            "id": "cloud",
+            "x": 12000,
+            "y": 18000,
+            "width": 11500,
+            "height": 11500,
+            "fill": "#F7F1DD"
+          },
+          {
+            "id": "brand",
+            "kind": "story",
+            "frames": [
+              [
+                12000,
+                132000,
+                102000,
+                13500
+              ]
+            ],
+            "lineHeight": 13500,
+            "baseline": 8800,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "ISLAND PRESS",
+                "size": 4860,
+                "fill": "#F7F1DD",
+                "fonts": [
+                  "latin"
+                ],
+                "language": "en"
+              }
+            ]
+          },
+          {
+            "id": "series",
+            "kind": "story",
+            "frames": [
+              [
+                12000,
+                145000,
+                102000,
+                10500
+              ]
+            ],
+            "lineHeight": 10500,
+            "baseline": 7000,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "THE CORRESPONDENCE SERIES      /      01",
+                "size": 2870,
+                "fill": "#F7F1DD",
+                "fonts": [
+                  "latin"
+                ],
+                "language": "en"
+              }
+            ]
+          },
+          {
+            "id": "moon",
+            "kind": "circle",
+            "cx": {
+              "cel": "120000 + facts.inside.pages * 80 + 37100"
+            },
+            "cy": 51300,
+            "r": 22100,
+            "fill": "#F7F1DD"
+          },
+          {
+            "id": "tower",
+            "kind": "path",
+            "x": {
+              "cel": "120000 + facts.inside.pages * 80"
+            },
+            "y": 0,
+            "commands": [
+              [
+                "M",
+                24000,
+                121000
+              ],
+              [
+                "L",
+                32000,
+                49000
+              ],
+              [
+                "L",
+                41300,
+                49000
+              ],
+              [
+                "L",
+                50000,
+                121000
+              ],
+              [
+                "Z"
+              ]
+            ],
+            "fill": "#B93626",
+            "fillRule": "nonzero"
+          },
+          {
+            "kind": "rect",
+            "id": "lamp",
+            "x": {
+              "cel": "120000 + facts.inside.pages * 80 + 28700"
+            },
+            "y": 40600,
+            "width": 15900,
+            "height": 8200,
+            "fill": "#1F2C5C"
+          },
+          {
+            "kind": "rect",
+            "id": "light",
+            "x": {
+              "cel": "120000 + facts.inside.pages * 80 + 32600"
+            },
+            "y": 42200,
+            "width": 8200,
+            "height": 4600,
+            "fill": "#F7F1DD"
+          },
+          {
+            "id": "coverLayout",
+            "kind": "constraints",
+            "children": [
+              {
+                "body": {
+                  "id": "coverTitle",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 26000,
+                  "baseline": 13000,
+                  "direction": "auto",
+                  "align": "start",
+                  "spans": [
+                    {
+                      "text": {
+                        "cel": "root.title"
+                      },
+                      "size": 20100,
+                      "fill": "#F7F1DD",
+                      "fonts": [
+                        "song",
+                        "latin"
+                      ],
+                      "language": "zh-Hans"
+                    }
+                  ],
+                  "writingMode": "vertical-rl"
+                },
+                "horizontal": {
+                  "end": 12900,
+                  "size": 26000
+                },
+                "vertical": {
+                  "start": 20500,
+                  "size": 111000
+                }
+              },
+              {
+                "body": {
+                  "id": "coverLatin",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 13400,
+                  "baseline": 8500,
+                  "direction": "auto",
+                  "align": "center",
+                  "spans": [
+                    {
+                      "text": "LETTERS FROM THE SEA",
+                      "size": 4230,
+                      "fill": "#F7F1DD",
+                      "fonts": [
+                        "latin"
+                      ],
+                      "language": "en"
+                    }
+                  ]
+                },
+                "horizontal": {
+                  "end": 9000,
+                  "size": 102000
+                },
+                "vertical": {
+                  "end": 12900,
+                  "size": 13400
+                }
+              }
+            ]
+          },
+          {
+            "kind": "path",
+            "id": "swell0",
+            "x": {
+              "cel": "120000 + facts.inside.pages * 80 + 12000"
+            },
+            "y": 118000,
+            "commands": [
+              [
+                "M",
+                0,
+                0
+              ],
+              [
+                "C",
+                25000,
+                0,
+                31500,
+                16400,
+                63000,
+                3000
+              ],
+              [
+                "Q",
+                80000,
+                -4500,
+                96000,
+                2900
+              ]
+            ],
+            "fill": "none",
+            "fillRule": "nonzero",
+            "stroke": {
+              "width": 1200,
+              "color": "#F7F1DD",
+              "cap": "round",
+              "join": "round"
+            }
+          },
+          {
+            "kind": "path",
+            "id": "swell1",
+            "x": {
+              "cel": "120000 + facts.inside.pages * 80 + 12000"
+            },
+            "y": 125200,
+            "commands": [
+              [
+                "M",
+                0,
+                0
+              ],
+              [
+                "C",
+                25000,
+                0,
+                31500,
+                16400,
+                63000,
+                3000
+              ],
+              [
+                "Q",
+                80000,
+                -4500,
+                96000,
+                2900
+              ]
+            ],
+            "fill": "none",
+            "fillRule": "nonzero",
+            "stroke": {
+              "width": 1200,
+              "color": "#F7F1DD",
+              "cap": "round",
+              "join": "round"
+            }
+          },
+          {
+            "kind": "path",
+            "id": "swell2",
+            "x": {
+              "cel": "120000 + facts.inside.pages * 80 + 12000"
+            },
+            "y": 132400,
+            "commands": [
+              [
+                "M",
+                0,
+                0
+              ],
+              [
+                "C",
+                25000,
+                0,
+                31500,
+                16400,
+                63000,
+                3000
+              ],
+              [
+                "Q",
+                80000,
+                -4500,
+                96000,
+                2900
+              ]
+            ],
+            "fill": "none",
+            "fillRule": "nonzero",
+            "stroke": {
+              "width": 1200,
+              "color": "#F7F1DD",
+              "cap": "round",
+              "join": "round"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "inside",
+      "width": 120000,
+      "height": 170000,
+      "layout": {
+        "kind": "flow",
+        "firstFrames": [
+          [
+            15000,
+            23000,
+            56500,
+            125000
+          ]
+        ],
+        "evenFrames": [
+          [
+            19000,
+            23000,
+            87000,
+            125000
+          ]
+        ],
+        "pageMultiple": 4,
+        "orphans": 2,
+        "widows": 2,
+        "maxPages": 32
+      },
+      "background": {
+        "kind": "group",
+        "id": "bookPage",
+        "children": [
+          {
+            "kind": "rect",
+            "id": "pagePaper",
+            "x": 0,
+            "y": 0,
+            "width": {
+              "cel": "box.width"
+            },
+            "height": {
+              "cel": "box.height"
+            },
+            "fill": "#F7F1DD"
+          },
+          {
+            "id": "runningMargin",
+            "kind": "constraints",
+            "children": [
+              {
+                "body": {
+                  "kind": "use",
+                  "id": "head",
+                  "component": "RunningHead",
+                  "args": {
+                    "index": {
+                      "cel": "page.label"
+                    },
+                    "tag": "LETTERS     /     THE LIGHTHOUSE"
+                  }
+                },
+                "horizontal": {
+                  "start": 14000,
+                  "size": 92000
+                },
+                "vertical": {
+                  "start": 4000,
+                  "size": 12300
+                }
+              }
+            ]
+          },
+          {
+            "kind": "group",
+            "id": "opening",
+            "children": [
+              {
+                "id": "bookTitle",
+                "kind": "story",
+                "frames": [
+                  [
+                    79600,
+                    22000,
+                    26000,
+                    119000
+                  ]
+                ],
+                "lineHeight": 26000,
+                "baseline": 13000,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": {
+                      "cel": "root.title"
+                    },
+                    "size": 18000,
+                    "fill": "#163E9D",
+                    "fonts": [
+                      "song",
+                      "latin"
+                    ],
+                    "language": "zh-Hans"
+                  }
+                ],
+                "writingMode": "vertical-rl"
+              },
+              {
+                "kind": "rect",
+                "id": "sealBlock",
+                "x": 87500,
+                "y": 101500,
+                "width": 11700,
+                "height": 11700,
+                "fill": "#B93626"
+              },
+              {
+                "id": "seal",
+                "kind": "story",
+                "frames": [
+                  [
+                    88400,
+                    102000,
+                    9500,
+                    10200
+                  ]
+                ],
+                "lineHeight": 10200,
+                "baseline": 7450,
+                "direction": "auto",
+                "align": "center",
+                "spans": [
+                  {
+                    "text": "岛",
+                    "size": 7100,
+                    "fill": "#F7F1DD",
+                    "fonts": [
+                      "song",
+                      "latin"
+                    ],
+                    "language": "zh"
+                  }
+                ]
+              }
+            ],
+            "when": {
+              "cel": "page.first"
+            }
+          },
+          {
+            "kind": "rect",
+            "id": "rail",
+            "x": 14000,
+            "y": 154000,
+            "width": 92000,
+            "height": 350,
+            "fill": "#1F2C5C"
+          },
+          {
+            "id": "imprint",
+            "kind": "story",
+            "frames": [
+              [
+                14000,
+                155000,
+                92000,
+                11000
+              ]
+            ],
+            "lineHeight": 11000,
+            "baseline": 7600,
+            "direction": "auto",
+            "align": "center",
+            "spans": [
+              {
+                "text": {
+                  "cel": "page.even ? 'ISLAND PRESS   •   2026' : 'LETTERS FROM THE SEA'"
+                },
+                "size": 2900,
+                "fill": "#163E9D",
+                "fonts": [
+                  "latin"
+                ],
+                "language": "en"
+              }
+            ]
+          }
+        ]
+      },
+      "body": {
+        "id": "letters",
+        "kind": "story",
+        "frames": [
+          [
+            16000,
+            23000,
+            87000,
+            125000
+          ]
+        ],
+        "lineHeight": 9400,
+        "baseline": 4700,
+        "direction": "auto",
+        "align": "justify",
+        "spans": [
+          {
+            "text": {
+              "cel": "root.preface"
+            },
+            "size": 4940,
+            "fill": "#1F2C5C",
+            "fonts": [
+              "song",
+              "latin"
+            ],
+            "language": "zh-Hans"
+          },
+          {
+            "text": "一九九八年十月",
+            "size": 4940,
+            "fill": "#1F2C5C",
+            "fonts": [
+              "song",
+              "latin"
+            ],
+            "language": "zh-Hans"
+          },
+          {
+            "text": "12",
+            "size": 4940,
+            "fill": "#B93626",
+            "fonts": [
+              "latin"
+            ],
+            "language": "en",
+            "orientation": "combine"
+          },
+          {
+            "text": "日，",
+            "size": 4940,
+            "fill": "#1F2C5C",
+            "fonts": [
+              "song",
+              "latin"
+            ],
+            "language": "zh-Hans"
+          },
+          {
+            "text": {
+              "cel": "root.partOne"
+            },
+            "size": 4940,
+            "fill": "#1F2C5C",
+            "fonts": [
+              "song",
+              "latin"
+            ],
+            "language": "zh-Hans"
+          },
+          {
+            "text": {
+              "cel": "root.partTwo"
+            },
+            "size": 4940,
+            "fill": "#1F2C5C",
+            "fonts": [
+              "song",
+              "latin"
+            ],
+            "language": "zh-Hans"
+          },
+          {
+            "text": {
+              "cel": "root.partThree"
+            },
+            "size": 4940,
+            "fill": "#1F2C5C",
+            "fonts": [
+              "song",
+              "latin"
+            ],
+            "language": "zh-Hans"
+          },
+          {
+            "text": "AIR MAIL",
+            "size": 4150,
+            "fill": "#163E9D",
+            "fonts": [
+              "latin"
+            ],
+            "language": "en",
+            "orientation": "sideways"
+          },
+          {
+            "text": "，这是最后一封航空信上的字。\n",
+            "size": 4940,
+            "fill": "#1F2C5C",
+            "fonts": [
+              "song",
+              "latin"
+            ],
+            "language": "zh-Hans"
+          },
+          {
+            "text": "2026",
+            "size": 4940,
+            "fill": "#B93626",
+            "fonts": [
+              "latin"
+            ],
+            "language": "en",
+            "orientation": "combine"
+          },
+          {
+            "text": "年。",
+            "size": 4940,
+            "fill": "#1F2C5C",
+            "fonts": [
+              "song",
+              "latin"
+            ],
+            "language": "zh-Hans"
+          },
+          {
+            "text": {
+              "cel": "root.partFour"
+            },
+            "size": 4940,
+            "fill": "#1F2C5C",
+            "fonts": [
+              "song",
+              "latin"
+            ],
+            "language": "zh-Hans"
+          }
+        ],
+        "writingMode": "vertical-rl",
+        "punctuation": "compress"
+      }
+    }
+  ]
+}

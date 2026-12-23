@@ -1,0 +1,295 @@
+{
+  "network": {
+    "stops": {
+      "s01": {
+        "name": "天健天骄南苑公交首末站",
+        "road": "景田西路",
+        "metro": false
+      },
+      "s02": {
+        "name": "妇儿大厦",
+        "road": "景田路",
+        "metro": false
+      },
+      "s03": {
+        "name": "景田地铁站",
+        "road": "莲花路",
+        "metro": true
+      },
+      "s04": {
+        "name": "景鹏大厦",
+        "road": "新洲路",
+        "metro": false
+      },
+      "s05": {
+        "name": "下梅林市场",
+        "road": "梅华路",
+        "metro": false
+      },
+      "s06": {
+        "name": "福田农批市场",
+        "road": "梅林路",
+        "metro": true
+      },
+      "s07": {
+        "name": "广中医深圳医院",
+        "road": "北环大道",
+        "metro": false
+      },
+      "s08": {
+        "name": "北环香梅北天桥",
+        "road": "北环大道",
+        "metro": false
+      },
+      "s09": {
+        "name": "北环香蜜立交",
+        "road": "北环大道",
+        "metro": false
+      },
+      "s10": {
+        "name": "北环香蜜立交西",
+        "road": "北环大道",
+        "metro": false
+      },
+      "s11": {
+        "name": "安托山九路",
+        "road": "安托山九路",
+        "metro": false
+      },
+      "s12": {
+        "name": "红岭中学高中部",
+        "road": "莲塘尾一路",
+        "metro": false
+      },
+      "s13": {
+        "name": "莲塘尾一路",
+        "road": "莲塘尾一路",
+        "metro": false
+      },
+      "s14": {
+        "name": "莲塘尾小区",
+        "road": "莲塘尾一路",
+        "metro": false
+      },
+      "s15": {
+        "name": "莲塘尾二路",
+        "road": "莲塘尾二路",
+        "metro": false
+      },
+      "s17": {
+        "name": "枫丹雅苑",
+        "road": "侨香路",
+        "metro": true
+      },
+      "s18": {
+        "name": "特发小区",
+        "road": "侨香路",
+        "metro": false
+      },
+      "s19": {
+        "name": "景田沃尔玛",
+        "road": "侨香路",
+        "metro": true
+      },
+      "s20": {
+        "name": "福田外语学校西",
+        "road": "香梅路",
+        "metro": false
+      },
+      "s21": {
+        "name": "下梅林一街",
+        "road": "下梅林一街",
+        "metro": false
+      },
+      "s22": {
+        "name": "高达苑",
+        "road": "下梅林一街",
+        "metro": false
+      },
+      "s24": {
+        "name": "下梅林市场①",
+        "road": "梅华路",
+        "metro": false
+      },
+      "s26": {
+        "name": "景新花园①",
+        "road": "莲花路",
+        "metro": false
+      }
+    },
+    "lines": {
+      "M148": {
+        "number": 148
+      }
+    },
+    "patterns": {
+      "M148-loop": {
+        "lineId": "M148",
+        "visits": [
+          {
+            "id": "v01",
+            "seq": 1,
+            "stopId": "s01"
+          },
+          {
+            "id": "v02",
+            "seq": 2,
+            "stopId": "s02"
+          },
+          {
+            "id": "v03",
+            "seq": 3,
+            "stopId": "s03"
+          },
+          {
+            "id": "v04",
+            "seq": 4,
+            "stopId": "s04"
+          },
+          {
+            "id": "v05",
+            "seq": 5,
+            "stopId": "s05"
+          },
+          {
+            "id": "v06",
+            "seq": 6,
+            "stopId": "s06"
+          },
+          {
+            "id": "v07",
+            "seq": 7,
+            "stopId": "s07"
+          },
+          {
+            "id": "v08",
+            "seq": 8,
+            "stopId": "s08"
+          },
+          {
+            "id": "v09",
+            "seq": 9,
+            "stopId": "s09"
+          },
+          {
+            "id": "v10",
+            "seq": 10,
+            "stopId": "s10"
+          },
+          {
+            "id": "v11",
+            "seq": 11,
+            "stopId": "s11"
+          },
+          {
+            "id": "v12",
+            "seq": 12,
+            "stopId": "s12"
+          },
+          {
+            "id": "v13",
+            "seq": 13,
+            "stopId": "s13"
+          },
+          {
+            "id": "v14",
+            "seq": 14,
+            "stopId": "s14"
+          },
+          {
+            "id": "v15",
+            "seq": 15,
+            "stopId": "s15"
+          },
+          {
+            "id": "v16",
+            "seq": 16,
+            "stopId": "s09"
+          },
+          {
+            "id": "v17",
+            "seq": 17,
+            "stopId": "s17"
+          },
+          {
+            "id": "v18",
+            "seq": 18,
+            "stopId": "s18"
+          },
+          {
+            "id": "v19",
+            "seq": 19,
+            "stopId": "s19"
+          },
+          {
+            "id": "v20",
+            "seq": 20,
+            "stopId": "s20"
+          },
+          {
+            "id": "v21",
+            "seq": 21,
+            "stopId": "s21"
+          },
+          {
+            "id": "v22",
+            "seq": 22,
+            "stopId": "s22"
+          },
+          {
+            "id": "v23",
+            "seq": 23,
+            "stopId": "s06"
+          },
+          {
+            "id": "v24",
+            "seq": 24,
+            "stopId": "s24"
+          },
+          {
+            "id": "v25",
+            "seq": 25,
+            "stopId": "s04"
+          },
+          {
+            "id": "v26",
+            "seq": 26,
+            "stopId": "s26"
+          },
+          {
+            "id": "v27",
+            "seq": 27,
+            "stopId": "s02"
+          },
+          {
+            "id": "v28",
+            "seq": 28,
+            "stopId": "s01"
+          }
+        ]
+      }
+    }
+  },
+  "operations": {
+    "byPattern": {
+      "M148-loop": {
+        "first": "06:50",
+        "last": "20:00",
+        "fareYuan": 2
+      }
+    },
+    "hotline": "12328"
+  },
+  "installation": {
+    "patternId": "M148-loop",
+    "visitId": "v11",
+    "area": "福田区",
+    "facing": "东",
+    "sheet": 2,
+    "sheets": 4
+  },
+  "format": {
+    "widthUm": 195000,
+    "heightUm": 920000
+  }
+}

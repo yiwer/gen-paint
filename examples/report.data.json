@@ -1,0 +1,340 @@
+{
+  "shops": {
+    "east": "上海    /    SHANGHAI",
+    "north": "北京    /    BEIJING",
+    "south": "深圳    /    SHENZHEN"
+  },
+  "products": {
+    "B04": {
+      "name": "Field Journal",
+      "zh": "装订笔记本",
+      "price": "28.90"
+    },
+    "B01": {
+      "name": "Index File",
+      "zh": "文件夹",
+      "price": "19.00"
+    },
+    "B06": {
+      "name": "Pocket Study",
+      "zh": "随身笔记本",
+      "price": "15.50"
+    },
+    "B02": {
+      "name": "Weekly Grid",
+      "zh": "周记本",
+      "price": "36.80"
+    },
+    "B03": {
+      "name": "Studio Folio",
+      "zh": "图纸夹",
+      "price": "52.50"
+    },
+    "L01": {
+      "name": "Reading Light",
+      "zh": "台灯",
+      "price": "348.00"
+    },
+    "C02": {
+      "name": "Studio Cup",
+      "zh": "马克杯",
+      "price": "76.00"
+    },
+    "L02": {
+      "name": "Low Beam",
+      "zh": "桌面灯",
+      "price": "449.00"
+    },
+    "C01": {
+      "name": "Coffee Break",
+      "zh": "咖啡杯",
+      "price": "88.00"
+    },
+    "L03": {
+      "name": "Signal",
+      "zh": "书房台灯",
+      "price": "246.00"
+    },
+    "B07": {
+      "name": "Studio Sample",
+      "zh": "样本",
+      "price": "0.00"
+    }
+  },
+  "sales": [
+    {
+      "id": "F1301",
+      "sku": "L01",
+      "shop": "east",
+      "day": "2026-05-01",
+      "units": 1,
+      "override": "24.90",
+      "posted": true,
+      "note": "Counter sale, collected in store."
+    },
+    {
+      "id": "F1302",
+      "sku": "B06",
+      "shop": "north",
+      "day": "2026-05-12",
+      "units": 4,
+      "override": null,
+      "posted": true,
+      "note": "Studio supply order. Pack each set separately and retain the original references."
+    },
+    {
+      "id": "F1303",
+      "sku": "L03",
+      "shop": "south",
+      "day": "2026-05-23",
+      "units": 3,
+      "override": null,
+      "posted": true,
+      "note": "Member order."
+    },
+    {
+      "id": "F1304",
+      "sku": "C02",
+      "shop": "east",
+      "day": "2026-05-07",
+      "units": 2,
+      "override": null,
+      "posted": true,
+      "note": "Online reservation collected in the afternoon."
+    },
+    {
+      "id": "F1305",
+      "sku": "B02",
+      "shop": "north",
+      "day": "2026-05-18",
+      "units": -1,
+      "override": null,
+      "posted": true,
+      "note": "Return credited at the invoiced rate."
+    },
+    {
+      "id": "F1306",
+      "sku": "B04",
+      "shop": "south",
+      "day": "2026-05-02",
+      "units": 4,
+      "override": null,
+      "posted": true,
+      "note": ""
+    },
+    {
+      "id": "F1307",
+      "sku": "L02",
+      "shop": "east",
+      "day": "2026-05-13",
+      "units": 3,
+      "override": "24.90",
+      "posted": true,
+      "note": "Sample pack, agreed price."
+    },
+    {
+      "id": "F1308",
+      "sku": "B03",
+      "shop": "north",
+      "day": "2026-05-24",
+      "units": 2,
+      "override": null,
+      "posted": true,
+      "note": "Desk collection."
+    },
+    {
+      "id": "F0001",
+      "sku": "archived",
+      "shop": "east",
+      "day": "2026-05-03",
+      "units": 11,
+      "override": null,
+      "posted": false,
+      "note": "Void"
+    },
+    {
+      "id": "F1309",
+      "sku": "B01",
+      "shop": "south",
+      "day": "2026-05-08",
+      "units": 1,
+      "override": null,
+      "posted": true,
+      "note": "Web order. Consolidated delivery to the design office."
+    },
+    {
+      "id": "F1310",
+      "sku": "C01",
+      "shop": "east",
+      "day": "2026-05-19",
+      "units": -1,
+      "override": null,
+      "posted": true,
+      "note": "Return credited at the invoiced rate."
+    },
+    {
+      "id": "F1311",
+      "sku": "L01",
+      "shop": "north",
+      "day": "2026-05-03",
+      "units": 3,
+      "override": null,
+      "posted": true,
+      "note": "Counter sale, collected in store."
+    },
+    {
+      "id": "F1312",
+      "sku": "B06",
+      "shop": "south",
+      "day": "2026-05-14",
+      "units": 2,
+      "override": null,
+      "posted": true,
+      "note": "Studio supply order. Pack each set separately and retain the original references."
+    },
+    {
+      "id": "F1313",
+      "sku": "L03",
+      "shop": "east",
+      "day": "2026-05-25",
+      "units": 1,
+      "override": "24.90",
+      "posted": true,
+      "note": "Trade order for the reading room. All items use the same stock reference. The first delivery covers the lending desk and study area. The remaining sets are reserved for the public workshop on the following weekend. Keep both consignments on one invoice and label them by room. The negotiated price applies to the entire order."
+    },
+    {
+      "id": "F1314",
+      "sku": "C02",
+      "shop": "north",
+      "day": "2026-05-09",
+      "units": 4,
+      "override": null,
+      "posted": true,
+      "note": "Online reservation collected in the afternoon."
+    },
+    {
+      "id": "F1315",
+      "sku": "B02",
+      "shop": "south",
+      "day": "2026-05-20",
+      "units": -1,
+      "override": null,
+      "posted": true,
+      "note": "Return credited at the invoiced rate."
+    },
+    {
+      "id": "F1316",
+      "sku": "B04",
+      "shop": "east",
+      "day": "2026-05-04",
+      "units": 2,
+      "override": null,
+      "posted": true,
+      "note": ""
+    },
+    {
+      "id": "F1317",
+      "sku": "L02",
+      "shop": "north",
+      "day": "2026-05-15",
+      "units": 1,
+      "override": null,
+      "posted": true,
+      "note": "Sample pack, agreed price."
+    },
+    {
+      "id": "F1318",
+      "sku": "B03",
+      "shop": "south",
+      "day": "2026-05-26",
+      "units": 4,
+      "override": null,
+      "posted": true,
+      "note": "Desk collection."
+    },
+    {
+      "id": "F1319",
+      "sku": "B01",
+      "shop": "east",
+      "day": "2026-05-10",
+      "units": 3,
+      "override": "24.90",
+      "posted": true,
+      "note": "Web order. Consolidated delivery to the design office."
+    },
+    {
+      "id": "F1320",
+      "sku": "C01",
+      "shop": "north",
+      "day": "2026-05-21",
+      "units": -1,
+      "override": null,
+      "posted": true,
+      "note": "Return credited at the invoiced rate."
+    },
+    {
+      "id": "F1321",
+      "sku": "L01",
+      "shop": "south",
+      "day": "2026-05-05",
+      "units": 1,
+      "override": null,
+      "posted": true,
+      "note": "Counter sale, collected in store."
+    },
+    {
+      "id": "F1322",
+      "sku": "B06",
+      "shop": "east",
+      "day": "2026-05-16",
+      "units": 4,
+      "override": null,
+      "posted": true,
+      "note": "Studio supply order. Pack each set separately and retain the original references."
+    },
+    {
+      "id": "F1323",
+      "sku": "L03",
+      "shop": "north",
+      "day": "2026-05-27",
+      "units": 3,
+      "override": null,
+      "posted": true,
+      "note": "Member order."
+    },
+    {
+      "id": "F1324",
+      "sku": "C02",
+      "shop": "south",
+      "day": "2026-05-11",
+      "units": 2,
+      "override": null,
+      "posted": true,
+      "note": "Online reservation collected in the afternoon."
+    },
+    {
+      "id": "F1325",
+      "sku": "B02",
+      "shop": "east",
+      "day": "2026-05-22",
+      "units": -1,
+      "override": "24.90",
+      "posted": true,
+      "note": "Return credited at the invoiced rate."
+    },
+    {
+      "id": "F0002",
+      "sku": "L03",
+      "shop": "south",
+      "day": "2026-06-01",
+      "units": 3,
+      "override": null,
+      "posted": true,
+      "note": "Member order."
+    }
+  ],
+  "start": "2026-05-01",
+  "end": "2026-05-31",
+  "summary": "2026    /    05",
+  "pageHeight": 246000
+}

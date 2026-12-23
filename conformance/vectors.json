@@ -1,0 +1,314 @@
+{
+  "version": "design-vectors/0.1",
+  "fixtures": {
+    "tickets": {"design":"../examples/tickets.design.json","data":"../examples/tickets.data.json"},
+    "book": {"design":"../examples/book.design.json","data":"../examples/book.data.json"},
+    "mural": {"design":"../examples/mural.design.json","data":"../examples/mural.data.json"}
+  },
+  "cases": [
+    {
+      "id": "types-version",
+      "rule": "输入契约版本单独协商，未知版本在编译时拒绝",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/design/schema/version","value":"types/9.0"}
+      ],
+      "expect": {
+        "error": {"phase":"compile","code":"UNSUPPORTED_VERSION","path":"/schema/version"}
+      }
+    },
+    {
+      "id": "closed-type",
+      "rule": "列表声明不能夹带默认值",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"add","path":"/design/schema/root/record/tickets/default","value":[]}
+      ],
+      "expect": {
+        "error": {"phase":"compile","code":"TYPE_INVALID","path":"/schema/root/record/tickets"}
+      }
+    },
+    {
+      "id": "domain-key",
+      "rule": "键和值即使都编码为字符串，也不能用场馆 ID 查活动字典",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/design/schema/root/record/tickets/list/record/eventId/id","value":"Venue"}
+      ],
+      "expect": {
+        "error": {"phase":"compile","code":"EXPR_TYPE","path":"/outputs/0/body/children/0/fill/cel"}
+      }
+    },
+    {
+      "id": "bounded-list",
+      "rule": "收紧类型上界后，原六张票在数据阶段被拒绝",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/design/schema/root/record/tickets/max","value":5}
+      ],
+      "expect": {
+        "error": {"phase":"data","code":"DATA_LIMIT","path":"/tickets"}
+      }
+    },
+    {
+      "id": "escaped-extra-field",
+      "rule": "闭合记录拒绝额外字段，保留斜杠和波浪号的指针转义",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"add","path":"/data/tickets/0/a~1b~0","value":true}
+      ],
+      "expect": {
+        "error": {"phase":"data","code":"DATA_EXTRA","path":"/tickets/0/a~1b~0"}
+      }
+    },
+    {
+      "id": "hidden-input",
+      "rule": "隐藏 VIP 标签不取消数据契约的必填性",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/body/children/4/when","value":false},
+        {"op":"remove","path":"/data/tickets/0/vip"}
+      ],
+      "expect": {
+        "error": {"phase":"data","code":"DATA_MISSING","path":"/tickets/0/vip"}
+      }
+    },
+    {
+      "id": "duplicate-node",
+      "rule": "图层可见性不影响节点身份唯一性",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/body/children/1/id","value":"ground"},
+        {"op":"add","path":"/design/outputs/0/body/children/1/when","value":false}
+      ],
+      "expect": {
+        "error": {"phase":"compile","code":"NODE_ID","path":"/outputs/0/body/children/1"}
+      }
+    },
+    {
+      "id": "nested-identity",
+      "rule": "同一张票内的入场区域需要独立出现键",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/data/tickets/0/tags/1/key","value":"zone0"}
+      ],
+      "expect": {
+        "error": {"phase":"evaluate","code":"DUPLICATE_OCCURRENCE","path":"/outputs/0/body/children/7/repeat/key"}
+      }
+    },
+    {
+      "id": "lazy-lookup",
+      "rule": "未命中的分支不查缺失译名，选中颜色进入绘制序列",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/body/children/0/fill/cel","value":"false ? root.events[t.eventId].titles['zz'] : '#ABC123'"}
+      ],
+      "expect": {
+        "facts": {"edition":{"width":210000,"height":148000,"pages":2,"contentPages":2}},
+        "pages": 2,
+        "paintAt": {"/pages/0/ops/1/fill":"#ABC123","/pages/1/ops/1/fill":"#ABC123"}
+      }
+    },
+    {
+      "id": "check-both-branches",
+      "rule": "未命中的分支也要通过静态检查",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/body/children/0/fill/cel","value":"false ? root.missing : '#ABC123'"}
+      ],
+      "expect": {
+        "error": {"phase":"compile","code":"EXPR_TYPE","path":"/outputs/0/body/children/0/fill/cel"}
+      }
+    },
+    {
+      "id": "fallback-missing",
+      "rule": "第二张票既无目标语言也无回退语言",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"remove","path":"/data/events/noon/titles/en"}
+      ],
+      "expect": {
+        "error": {"phase":"evaluate","code":"MAP_KEY_MISSING","path":"/outputs/0/body/children/2/text/cel"}
+      }
+    },
+    {
+      "id": "fallback-replaced",
+      "rule": "补入目标译文后读取新键，当前字形集无法输出该文本",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"add","path":"/data/events/noon/titles/fr","value":"正午"}
+      ],
+      "expect": {
+        "error": {"phase":"layout","code":"GLYPH_UNAVAILABLE","path":"/outputs/0/body/children/2/text"}
+      }
+    },
+    {
+      "id": "color-boundary",
+      "rule": "普通字符串通过输入检查后仍需满足填色属性约束",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/data/events/noon/ink","value":"red"}
+      ],
+      "expect": {
+        "error": {"phase":"evaluate","code":"PROPERTY_RANGE","path":"/outputs/0/body/children/0/fill"}
+      }
+    },
+    {
+      "id": "shared-entity",
+      "rule": "票据出现键不同，允许指向同一活动并共同读取新色",
+      "fixture": "tickets",
+      "patch": [
+        {"op":"replace","path":"/data/tickets/4/eventId","value":"dawn"},
+        {"op":"replace","path":"/data/events/dawn/ink","value":"#112233"}
+      ],
+      "expect": {
+        "facts": {"edition":{"width":210000,"height":148000,"pages":2,"contentPages":2}},
+        "pages": 2,
+        "paintAt": {"/pages/0/ops/1/fill":"#112233","/pages/1/ops/1/fill":"#112233"}
+      }
+    },
+    {
+      "id": "pad-eight",
+      "rule": "241 行需要 25 页正文，按八页倍数补至 32 页，封面按补齐后的页数计算书脊",
+      "fixture": "book",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/1/layout/pageMultiple","value":8}
+      ],
+      "expect": {
+        "facts": {"cover":{"width":303600,"height":216000,"pages":1,"contentPages":1},"pages":{"width":148000,"height":210000,"pages":32,"contentPages":25}},
+        "pages": 33,
+        "paintAt": {"/pages/0/ops/1/width":1600,"/pages/0/ops/2/x":152600,"/pages/25/ops/0/fill":"#FFF9E9","/pages/26/ops":[],"/pages/32/ops":[]}
+      }
+    },
+    {
+      "id": "exact-signature",
+      "rule": "删掉最后一行正好排满 24 页，封面宽度随书脊缩短",
+      "fixture": "book",
+      "patch": [
+        {"op":"remove","path":"/data/lines/240"}
+      ],
+      "expect": {
+        "facts": {"cover":{"width":303200,"height":216000,"pages":1,"contentPages":1},"pages":{"width":148000,"height":210000,"pages":24,"contentPages":24}},
+        "pages": 25,
+        "paintAt": {"/pages/0/ops/1/width":1200,"/pages/0/ops/2/x":152200,"/pages/24/ops/0/fill":"#FFF9E9"}
+      }
+    },
+    {
+      "id": "missing-prerequisite",
+      "rule": "移除依赖声明，封面不能读取正文页数",
+      "fixture": "book",
+      "patch": [
+        {"op":"remove","path":"/design/outputs/0/after"}
+      ],
+      "expect": {
+        "error": {"phase":"compile","code":"EXPR_TYPE","path":"/outputs/0/width/cel"}
+      }
+    },
+    {
+      "id": "cycle",
+      "rule": "正文反向依赖封面形成环",
+      "fixture": "book",
+      "patch": [
+        {"op":"add","path":"/design/outputs/1/after","value":["cover"]}
+      ],
+      "expect": {
+        "error": {"phase":"compile","code":"LAYOUT_CYCLE","path":"/outputs/0/after"}
+      }
+    },
+    {
+      "id": "wrong-page-fact",
+      "rule": "误用内容页数计算总宽，书脊仍按成品页数计算，封面右侧越界",
+      "fixture": "book",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/width/cel","value":"302000 + facts.pages.contentPages * 50"}
+      ],
+      "expect": {
+        "error": {"phase":"layout","code":"OVERFLOW","path":"/outputs/0/body/children/2"}
+      }
+    },
+    {
+      "id": "invalid-signature",
+      "rule": "补页倍数不得超过 32",
+      "fixture": "book",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/1/layout/pageMultiple","value":33}
+      ],
+      "expect": {
+        "error": {"phase":"compile","code":"RANGE","path":"/outputs/1/layout/pageMultiple"}
+      }
+    },
+    {
+      "id": "visible-window",
+      "rule": "第二个窗口左移十毫米，圆心和渐变端点一起平移，组透明度只保留一份",
+      "fixture": "mural",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/layout/windows/1/0","value":1010000}
+      ],
+      "expect": {
+        "facts": {"frieze":{"width":3040000,"height":1000000,"pages":3,"contentPages":3}},
+        "pages": 3,
+        "paintAt": {"/pages/1/width":1000000,"/pages/1/ops/0/x":-1010000,"/pages/1/ops/0/fill/x1":-1010000,"/pages/1/ops/0/fill/x2":2030000,"/pages/1/ops/1/opacity":650,"/pages/1/ops/1/ops/0/cx":880000}
+      }
+    },
+    {
+      "id": "window-overrun",
+      "rule": "第三个窗口向右越过母画布一微米",
+      "fixture": "mural",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/layout/windows/2/0","value":2040001}
+      ],
+      "expect": {
+        "error": {"phase":"layout","code":"WINDOW_BOUNDS","path":"/outputs/0/layout/windows"}
+      }
+    },
+    {
+      "id": "source-gradient",
+      "rule": "作者输入中渐变端点重合，编译时拒绝",
+      "fixture": "mural",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/body/children/0/fill/x2","value":0}
+      ],
+      "expect": {
+        "error": {"phase":"compile","code":"RANGE","path":"/outputs/0/body/children/0/fill/x2"}
+      }
+    },
+    {
+      "id": "paint-gradient",
+      "rule": "合法母画布输出后，将第二页渐变收缩为零长度，重放时拒绝",
+      "fixture": "mural",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/body/children/0/fill/x1","value":10000}
+      ],
+      "paintPatch": [{"op":"replace","path":"/pages/1/ops/0/fill/x2","value":-1010000}],
+      "expect": {
+        "error": {"phase":"paint","code":"PAINT_GRADIENT","path":"/pages/1/ops/0/fill/x2"}
+      }
+    },
+    {
+      "id": "paint-no-program",
+      "rule": "作者的条件求值结束后，绘制指令不能再附带源码",
+      "fixture": "mural",
+      "patch": [
+        {"op":"add","path":"/design/outputs/0/body/children/1/when","value":{"cel":"true"}}
+      ],
+      "paintPatch": [{"op":"add","path":"/pages/0/ops/1/cel","value":"true"}],
+      "expect": {
+        "error": {"phase":"paint","code":"PAINT_UNKNOWN_FIELD","path":"/pages/0/ops/1/cel"}
+      }
+    },
+    {
+      "id": "paint-only",
+      "rule": "重放时只改第三页的透明组，不改变前两页或重新排版",
+      "fixture": "mural",
+      "patch": [
+        {"op":"replace","path":"/design/outputs/0/body/children/1/opacity","value":500}
+      ],
+      "paintPatch": [{"op":"replace","path":"/pages/2/ops/1/opacity","value":250}],
+      "expect": {
+        "facts": {"frieze":{"width":3040000,"height":1000000,"pages":3,"contentPages":3}},
+        "pages": 3,
+        "paintAt": {"/pages/0/ops/1/opacity":500,"/pages/1/ops/1/opacity":500,"/pages/2/ops/1/opacity":250}
+      }
+    }
+  ]
+}

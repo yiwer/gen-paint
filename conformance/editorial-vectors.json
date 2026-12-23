@@ -1,0 +1,14 @@
+{
+  "version": "editorial-vectors/0.3",
+  "magazine": {"ends":[543,1410],"expandedCopies":10,"expandedPages":5},
+  "volume": {"ends":[124,293,462,679,749],"padded":8,"width":240640,
+             "abridged":{"content":3,"padded":4,"width":240320}},
+  "festival": {"cards":9,"events":6,"pages":2,"instances":["pass","badge"],"expandedWidth":220000},
+  "flow":[
+    {"first":3,"rest":2,"min":2,"characters":6,"lines":[2,2,2]},
+    {"first":4,"rest":4,"min":3,"characters":9,"lines":[3,3,3]},
+    {"first":6,"rest":6,"min":2,"characters":7,"lines":[5,2]},
+    {"first":2,"rest":2,"min":2,"characters":3,"error":"FLOW_KEEP"},
+    {"first":4,"rest":4,"min":2,"characters":13,"lines":[4,4,3,2]}
+  ]
+}

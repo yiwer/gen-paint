@@ -1,0 +1,874 @@
+{
+  "version": "design/0.5",
+  "expression": "cel-core/0.3",
+  "schema": {
+    "version": "types/0.2",
+    "root": {
+      "record": {
+        "asOf": "date",
+        "available": "bool",
+        "sections": {
+          "map": "string",
+          "key": "string",
+          "max": 10
+        },
+        "products": {
+          "key": {
+            "id": "Product"
+          },
+          "max": 1000,
+          "map": {
+            "record": {
+              "name": "string",
+              "zh": "string",
+              "price": {
+                "decimal": 2,
+                "unit": "CNY"
+              },
+              "offer": {
+                "optional": {
+                  "decimal": 2,
+                  "unit": "CNY"
+                }
+              },
+              "publish": "bool",
+              "collection": "string",
+              "rank": "int",
+              "info": "string",
+              "form": "string",
+              "tone": "string",
+              "mat": "string",
+              "shades": {
+                "list": {
+                  "record": {
+                    "code": "string",
+                    "color": "string"
+                  }
+                },
+                "max": 4
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "resources": {
+    "han": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/han.ttf",
+      "sha256": "bd04fe1776c5cdfbccfbdfce22da869d7089558a006acdbd6166a916b729747d"
+    },
+    "latin": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/latin.ttf",
+      "sha256": "3f927b7b801d4e9ea73616597dbd48d57c2ef1620bc6d2397505d53471f336de"
+    }
+  },
+  "views": [
+    {
+      "as": "assortment",
+      "from": { "cel": "root.products" },
+      "item": "p",
+      "where": { "cel": "root.available && p.value.publish" },
+      "select": {
+        "as": "line",
+        "fields": {
+          "sku": { "cel": "p.key" },
+          "product": { "cel": "p.value" },
+          "price": { "cel": "orValue(p.value.offer, p.value.price)" }
+        }
+      },
+      "orderBy": [
+        {
+          "value": { "cel": "line.product.collection" },
+          "direction": "asc"
+        },
+        {
+          "value": { "cel": "line.product.rank" },
+          "direction": "asc"
+        },
+        {
+          "value": { "cel": "line.price" },
+          "direction": "asc"
+        }
+      ],
+      "groupBy": { "cel": "line.product.collection" },
+      "aggregates": {
+        "floor": {
+          "op": "min",
+          "value": { "cel": "line.price" }
+        },
+        "ceiling": {
+          "op": "max",
+          "value": { "cel": "line.price" }
+        }
+      }
+    }
+  ],
+  "components": {
+    "ObjectPlate": {
+      "params": {
+        "tone": "string",
+        "mat": "string",
+        "form": "string",
+        "shades": {
+          "list": {
+            "record": {
+              "code": "string",
+              "color": "string"
+            }
+          },
+          "max": 4
+        }
+      },
+      "body": {
+        "kind": "group",
+        "id": "plate",
+        "children": [
+          {
+            "kind": "rect",
+            "id": "plateGround",
+            "x": 0,
+            "y": 0,
+            "width": { "cel": "box.width" },
+            "height": { "cel": "box.height" },
+            "fill": { "cel": "props.mat" }
+          },
+          {
+            "kind": "group",
+            "id": "bookDrawing",
+            "children": [
+              {
+                "kind": "rect",
+                "id": "shadow",
+                "x": 12800,
+                "y": 4900,
+                "width": 18300,
+                "height": 23900,
+                "fill": "#132828"
+              },
+              {
+                "kind": "rect",
+                "id": "paperedge",
+                "x": 12250,
+                "y": 4300,
+                "width": 18300,
+                "height": 23900,
+                "fill": "#FFFFFF"
+              },
+              {
+                "kind": "rect",
+                "id": "binding",
+                "x": 11000,
+                "y": 3600,
+                "width": 18800,
+                "height": 23900,
+                "fill": { "cel": "props.tone" }
+              },
+              {
+                "kind": "rect",
+                "id": "fold",
+                "x": 12750,
+                "y": 3600,
+                "width": 320,
+                "height": 23900,
+                "fill": "#203335"
+              },
+              {
+                "kind": "rect",
+                "id": "titleplate",
+                "x": 15800,
+                "y": 7600,
+                "width": 10400,
+                "height": 4900,
+                "fill": "#F9F8F2"
+              },
+              {
+                "kind": "rect",
+                "id": "lineA",
+                "x": 17200,
+                "y": 8900,
+                "width": 7200,
+                "height": 400,
+                "fill": "#203335"
+              },
+              {
+                "kind": "rect",
+                "id": "lineB",
+                "x": 17200,
+                "y": 10300,
+                "width": 4900,
+                "height": 300,
+                "fill": "#203335"
+              },
+              {
+                "kind": "rect",
+                "id": "ribbon",
+                "x": 25800,
+                "y": 27500,
+                "width": 1550,
+                "height": 2200,
+                "fill": { "cel": "props.tone" }
+              }
+            ],
+            "when": { "cel": "props.form == 'book'" }
+          },
+          {
+            "kind": "group",
+            "id": "cupDrawing",
+            "children": [
+              {
+                "kind": "circle",
+                "id": "handle",
+                "cx": 28600,
+                "cy": 16600,
+                "r": 6400,
+                "fill": { "cel": "props.tone" }
+              },
+              {
+                "kind": "circle",
+                "id": "cutout",
+                "cx": 28600,
+                "cy": 16600,
+                "r": 3900,
+                "fill": { "cel": "props.mat" }
+              },
+              {
+                "kind": "rect",
+                "id": "cupWall",
+                "x": 9200,
+                "y": 9400,
+                "width": 17900,
+                "height": 13700,
+                "fill": { "cel": "props.tone" }
+              },
+              {
+                "kind": "circle",
+                "id": "cupLeft",
+                "cx": 13000,
+                "cy": 23100,
+                "r": 3800,
+                "fill": { "cel": "props.tone" }
+              },
+              {
+                "kind": "circle",
+                "id": "cupRight",
+                "cx": 23300,
+                "cy": 23100,
+                "r": 3800,
+                "fill": { "cel": "props.tone" }
+              },
+              {
+                "kind": "rect",
+                "id": "cupFoot",
+                "x": 13000,
+                "y": 20900,
+                "width": 10300,
+                "height": 6000,
+                "fill": { "cel": "props.tone" }
+              },
+              {
+                "kind": "rect",
+                "id": "rim",
+                "x": 9200,
+                "y": 9400,
+                "width": 17900,
+                "height": 850,
+                "fill": "#203335"
+              },
+              {
+                "kind": "rect",
+                "id": "stripe",
+                "x": 9200,
+                "y": 14900,
+                "width": 17900,
+                "height": 1200,
+                "fill": "#F9F8F2"
+              },
+              {
+                "kind": "rect",
+                "id": "cupMark",
+                "x": 9200,
+                "y": 17200,
+                "width": 17900,
+                "height": 450,
+                "fill": "#F9F8F2"
+              }
+            ],
+            "when": { "cel": "props.form == 'cup'" }
+          },
+          {
+            "kind": "group",
+            "id": "lightDrawing",
+            "children": [
+              {
+                "kind": "rect",
+                "id": "stem",
+                "x": 19300,
+                "y": 12200,
+                "width": 1750,
+                "height": 15200,
+                "fill": "#203335"
+              },
+              {
+                "kind": "rect",
+                "id": "pedestal",
+                "x": 13200,
+                "y": 26900,
+                "width": 14100,
+                "height": 1800,
+                "fill": { "cel": "props.tone" }
+              },
+              {
+                "kind": "circle",
+                "id": "bulb",
+                "cx": 20175,
+                "cy": 14800,
+                "r": 3800,
+                "fill": "#FFFFFF"
+              },
+              {
+                "kind": "circle",
+                "id": "cap",
+                "cx": 20175,
+                "cy": 5350,
+                "r": 1780,
+                "fill": "#203335"
+              },
+              {
+                "kind": "path",
+                "id": "hood",
+                "x": 0,
+                "y": 0,
+                "commands": [
+                  [
+                    "M",
+                    14000,
+                    5150
+                  ],
+                  [
+                    "L",
+                    26350,
+                    5150
+                  ],
+                  [
+                    "L",
+                    32350,
+                    15200
+                  ],
+                  [
+                    "L",
+                    8000,
+                    15200
+                  ],
+                  [
+                    "Z"
+                  ]
+                ],
+                "fill": { "cel": "props.tone" },
+                "fillRule": "nonzero"
+              },
+              {
+                "kind": "rect",
+                "id": "hoodrim",
+                "x": 8000,
+                "y": 15000,
+                "width": 24350,
+                "height": 620,
+                "fill": "#203335"
+              }
+            ],
+            "when": { "cel": "props.form == 'light'" }
+          },
+          {
+            "kind": "constraints",
+            "id": "palette",
+            "children": [
+              {
+                "horizontal": {
+                  "start": 11750,
+                  "end": 11750
+                },
+                "vertical": {
+                  "end": 1800,
+                  "size": 2600
+                },
+                "body": {
+                  "kind": "repeat",
+                  "id": "finishes",
+                  "repeat": {
+                    "list": { "cel": "props.shades" },
+                    "as": "chip",
+                    "key": { "cel": "chip.code" }
+                  },
+                  "layout": {
+                    "kind": "stack",
+                    "axis": "x",
+                    "gap": 550
+                  },
+                  "body": {
+                    "kind": "rect",
+                    "id": "swatch",
+                    "x": 0,
+                    "y": 0,
+                    "width": { "cel": "box.width" },
+                    "height": { "cel": "box.height" },
+                    "fill": { "cel": "chip.color" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "id": "catalog",
+      "width": 205000,
+      "height": 270000,
+      "layout": {
+        "kind": "stream",
+        "padding": [12000, 41500, 12000, 19000],
+        "gap": 500,
+        "maxPages": 100
+      },
+      "background": {
+        "kind": "group",
+        "id": "paper",
+        "children": [
+          {
+            "kind": "rect",
+            "id": "ground",
+            "x": 0,
+            "y": 0,
+            "width": { "cel": "box.width" },
+            "height": { "cel": "box.height" },
+            "fill": "#F9F8F2"
+          },
+          {
+            "kind": "rect",
+            "id": "red",
+            "x": 12000,
+            "y": 11800,
+            "width": 5900,
+            "height": 5900,
+            "fill": "#E34728"
+          },
+          {
+            "kind": "circle",
+            "id": "symbol",
+            "cx": 17900,
+            "cy": 17700,
+            "r": 2100,
+            "fill": "#132828"
+          },
+          {
+            "kind": "story",
+            "id": "mark",
+            "frames": [
+              [22400, 11600, 112000, 6144]
+            ],
+            "lineHeight": 6144,
+            "baseline": 4531,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "FORM     /     OBJECTS",
+                "size": 3840,
+                "fill": "#132828",
+                "language": "en",
+                "fonts": [
+                  "han",
+                  "latin"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "story",
+            "id": "edition",
+            "frames": [
+              [112000, 12000, 81000, 4624]
+            ],
+            "lineHeight": 4624,
+            "baseline": 3410,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": { "cel": "'CATALOGUE     /     ' + string(root.asOf)" },
+                "size": 2890,
+                "fill": "#132828",
+                "language": "en",
+                "fonts": [
+                  "han",
+                  "latin"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "story",
+            "id": "title",
+            "frames": [
+              [11600, 21700, 112000, 15520]
+            ],
+            "lineHeight": 15520,
+            "baseline": 11446,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "日用设计目录",
+                "size": 9700,
+                "fill": "#132828",
+                "language": "en",
+                "fonts": [
+                  "han",
+                  "latin"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "story",
+            "id": "count",
+            "frames": [
+              [117000, 28500, 76000, 5392]
+            ],
+            "lineHeight": 5392,
+            "baseline": 3977,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": { "cel": "string(views.assortment.total.count) + ' OBJECTS    ·    CNY'" },
+                "size": 3370,
+                "fill": "#132828",
+                "language": "en",
+                "fonts": [
+                  "han",
+                  "latin"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "rect",
+            "id": "baseline",
+            "x": 12000,
+            "y": 253500,
+            "width": 181000,
+            "height": 390,
+            "fill": "#132828"
+          },
+          {
+            "kind": "story",
+            "id": "footer",
+            "frames": [
+              [12000, 256500, 140000, 4128]
+            ],
+            "lineHeight": 4128,
+            "baseline": 3044,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "FORM     /     STUDIO SERIES      •      模拟数据",
+                "size": 2580,
+                "fill": "#132828",
+                "language": "en",
+                "fonts": [
+                  "han",
+                  "latin"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "story",
+            "id": "page",
+            "frames": [
+              [145000, 256500, 48000, 4672]
+            ],
+            "lineHeight": 4672,
+            "baseline": 3446,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": { "cel": "'06     /     ' + page.label" },
+                "size": 2920,
+                "fill": "#132828",
+                "language": "en",
+                "fonts": [
+                  "han",
+                  "latin"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "repeat": {
+        "list": { "cel": "views.assortment.groups" },
+        "as": "s",
+        "key": { "cel": "s.key" }
+      },
+      "body": {
+        "id": "collection",
+        "kind": "section",
+        "repeat": {
+          "list": { "cel": "s.rows" },
+          "as": "item",
+          "key": { "cel": "item.sku" }
+        },
+        "header": {
+          "kind": "row",
+          "id": "collectionHead",
+          "cells": [
+            {
+              "width": {
+                "fr": 1
+              },
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "groupName",
+                "frames": "box",
+                "lineHeight": 5500,
+                "baseline": 4100,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "s.key + '       ' + root.sections[s.key]" },
+                    "size": 3500,
+                    "fill": "#FFFFFF",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": 42000,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "groupCount",
+                "frames": "box",
+                "lineHeight": 5500,
+                "baseline": 4100,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": { "cel": "string(s.total.count) + '   ITEMS'" },
+                    "size": 3000,
+                    "fill": "#FFFFFF",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "padding": [4200, 2700, 4200, 3000],
+          "background": {
+            "kind": "rect",
+            "id": "green",
+            "x": 0,
+            "y": 0,
+            "width": { "cel": "box.width" },
+            "height": { "cel": "box.height" },
+            "fill": "#132828"
+          }
+        },
+        "footer": {
+          "kind": "row",
+          "id": "collectionEnd",
+          "cells": [
+            {
+              "width": {
+                "fr": 1
+              },
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "range",
+                "frames": "box",
+                "lineHeight": 5500,
+                "baseline": 4100,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": { "cel": "'PRICE RANGE      /      CNY  ' + string(orValue(s.total.floor,s.rows[0].price)) + '   –   ' + string(orValue(s.total.ceiling,s.rows[0].price))" },
+                    "size": 2750,
+                    "fill": "#485757",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "padding": [0, 1300, 0, 1300]
+        },
+        "body": {
+          "kind": "row",
+          "id": "item",
+          "cells": [
+            {
+              "width": 41000,
+              "height": 36000,
+              "body": {
+                "id": "artwork",
+                "kind": "use",
+                "component": "ObjectPlate",
+                "args": {
+                  "tone": { "cel": "item.product.tone" },
+                  "mat": { "cel": "item.product.mat" },
+                  "form": { "cel": "item.product.form" },
+                  "shades": { "cel": "item.product.shades" }
+                }
+              }
+            },
+            {
+              "width": {
+                "fr": 1
+              },
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "description",
+                "frames": "box",
+                "lineHeight": 6250,
+                "baseline": 4650,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "item.product.name + '   /   ' + item.product.zh + '\\n'" },
+                    "size": 4580,
+                    "fill": "#132828",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  },
+                  {
+                    "text": { "cel": "item.product.info" },
+                    "size": 3250,
+                    "fill": "#485757",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": 29500,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "amount",
+                "frames": "box",
+                "lineHeight": 6250,
+                "baseline": 4650,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": { "cel": "'CNY  ' + string(item.price)" },
+                    "size": 3880,
+                    "fill": "#132828",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  },
+                  {
+                    "text": { "cel": "present(item.product.offer) ? '\\nSPECIAL' : ''" },
+                    "size": 2710,
+                    "fill": "#CE4020",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "background": {
+            "kind": "rect",
+            "id": "divider",
+            "x": 0,
+            "y": { "cel": "box.height - 180" },
+            "width": { "cel": "box.width" },
+            "height": 180,
+            "fill": "#B9C2BB"
+          },
+          "gap": 6000,
+          "padding": [0, 3950, 0, 4200]
+        }
+      },
+      "empty": {
+        "kind": "row",
+        "id": "empty",
+        "cells": [
+          {
+            "width": {
+              "fr": 1
+            },
+            "height": "auto",
+            "body": {
+              "kind": "story",
+              "id": "noItems",
+              "frames": "box",
+              "lineHeight": 5500,
+              "baseline": 4100,
+              "direction": "auto",
+              "align": "start",
+              "spans": [
+                {
+                  "text": "No products available",
+                  "size": 3000,
+                  "fill": "#132828",
+                  "language": "en",
+                  "fonts": [
+                    "han",
+                    "latin"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

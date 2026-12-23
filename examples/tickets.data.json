@@ -1,0 +1,67 @@
+{
+  "events": {
+    "dawn": {"titles":{"fr":"AUBE","en":"DAWN"},"ink":"#FF805E"},
+    "noon": {"titles":{"en":"NOON"},"ink":"#B0A4FF"},
+    "dusk": {"titles":{"es":"OCASO","en":"DUSK"},"ink":"#A8F1B1"}
+  },
+  "tickets": [
+    {
+      "id": "A-21",
+      "eventId": "dawn",
+      "lang": "fr",
+      "vip": true,
+      "tags": [
+        {"key":"zone0","open":true},
+        {"key":"zone1","open":false},
+        {"key":"zone2","open":true},
+        {"key":"zone3","open":false}
+      ]
+    },
+    {
+      "id": "A-22",
+      "eventId": "noon",
+      "lang": "fr",
+      "vip": false,
+      "tags": [{"key":"zone0","open":true},{"key":"zone1","open":false}]
+    },
+    {
+      "id": "B-30",
+      "eventId": "dusk",
+      "lang": "es",
+      "vip": false,
+      "tags": [{"key":"zone0","open":true},{"key":"zone1","open":false},{"key":"zone2","open":true}]
+    },
+    {
+      "id": "B-31",
+      "eventId": "dawn",
+      "lang": "en",
+      "vip": false,
+      "tags": [{"key":"zone0","open":true},{"key":"zone1","open":false}]
+    },
+    {
+      "id": "B-32",
+      "eventId": "noon",
+      "lang": "en",
+      "vip": true,
+      "tags": [
+        {"key":"zone0","open":true},
+        {"key":"zone1","open":false},
+        {"key":"zone2","open":true},
+        {"key":"zone3","open":false},
+        {"key":"zone4","open":true}
+      ]
+    },
+    {
+      "id": "C-01",
+      "eventId": "dusk",
+      "lang": "en",
+      "vip": true,
+      "tags": [
+        {"key":"zone0","open":true},
+        {"key":"zone1","open":false},
+        {"key":"zone2","open":true},
+        {"key":"zone3","open":false}
+      ]
+    }
+  ]
+}

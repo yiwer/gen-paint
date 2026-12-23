@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Line board / M-series",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "network",
+    "operations",
+    "installation",
+    "format"
+  ],
+  "properties": {
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lines",
+        "stops",
+        "patterns"
+      ],
+      "properties": {
+        "lines": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "title": "Line"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "number"
+            ],
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 999
+              }
+            }
+          },
+          "maxProperties": 1024
+        },
+        "stops": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "title": "Stop"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "road",
+              "metro"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 15
+              },
+              "road": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 15
+              },
+              "metro": {
+                "type": "boolean"
+              }
+            }
+          },
+          "maxProperties": 1024
+        },
+        "patterns": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "title": "Pattern"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lineId",
+              "visits"
+            ],
+            "properties": {
+              "lineId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "title": "Line"
+              },
+              "visits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "seq",
+                    "stopId"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "title": "Visit"
+                    },
+                    "seq": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "stopId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128,
+                      "title": "Stop"
+                    }
+                  }
+                },
+                "maxItems": 36,
+                "minItems": 2
+              }
+            }
+          },
+          "maxProperties": 1024
+        }
+      }
+    },
+    "operations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "byPattern",
+        "hotline"
+      ],
+      "properties": {
+        "byPattern": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "title": "Pattern"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "first",
+              "last",
+              "fareYuan"
+            ],
+            "properties": {
+              "first": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              "last": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              "fareYuan": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99
+              }
+            }
+          },
+          "maxProperties": 1024
+        },
+        "hotline": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[0-9]{5}$"
+        }
+      }
+    },
+    "installation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "facing",
+        "patternId",
+        "visitId",
+        "sheet",
+        "sheets"
+      ],
+      "properties": {
+        "area": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12
+        },
+        "facing": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2
+        },
+        "patternId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "title": "Pattern"
+        },
+        "visitId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "title": "Visit"
+        },
+        "sheet": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "sheets": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        }
+      }
+    },
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "widthUm",
+        "heightUm"
+      ],
+      "properties": {
+        "widthUm": {
+          "type": "integer",
+          "minimum": 156000,
+          "maximum": 234000
+        },
+        "heightUm": {
+          "type": "integer",
+          "minimum": 736000,
+          "maximum": 1104000
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "gen-paint",
+  "version": "0.7.0-draft.1",
+  "description": "Declarative graphic design SDK with typed inputs, deterministic layout and portable vector output",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./publish": {
+      "types": "./src/publish.d.ts",
+      "import": "./src/publish.mjs"
+    },
+    "./decode": {
+      "types": "./src/decode.d.ts",
+      "import": "./src/decode.mjs"
+    },
+    "./paint": {
+      "types": "./src/paint.d.ts",
+      "import": "./src/paint.mjs"
+    }
+  },
+  "files": [
+    "src",
+    "spec",
+    "examples",
+    "conformance",
+    "test",
+    "README.md",
+    "GLOSSARY.md",
+    "docs/adr",
+    "docs/preview.png",
+    "docs/diptych.png",
+    "docs/folio.png",
+    "docs/magazine.png",
+    "docs/editions.png",
+    "docs/atlas.png",
+    "docs/collections.png",
+    "tools",
+    "docs/architecture.md",
+    "docs/review.md"
+  ],
+  "scripts": {
+    "build:engine": "node tools/build-type.mjs",
+    "build:schemas": "node tools/build-schemas.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:links": "node tools/check-links.mjs",
+    "examples": "node examples/run.mjs",
+    "atlas": "node examples/atlas.mjs",
+    "collections": "node examples/collections.mjs",
+    "board": "node examples/line-board/render.mjs",
+    "test:board": "node examples/line-board/check.mjs",
+    "editorial": "node examples/editorial.mjs",
+    "publication": "node examples/publication.mjs",
+    "bench": "node conformance/bench.mjs",
+    "test:types": "tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext test/consumer.ts"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@cto.af/linebreak": "5.0.0",
+    "bidi-js": "1.1.0",
+    "esbuild": "0.28.2",
+    "harfbuzzjs": "1.6.4",
+    "typescript": "5.9.3",
+    "unicode-segmenter": "0.17.3"
+  }
+}

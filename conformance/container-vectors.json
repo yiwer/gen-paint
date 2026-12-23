@@ -1,0 +1,29 @@
+{
+  "design": {
+    "version": "design/0.7", "expression": "cel-core/0.3", "resources": {},
+    "schema": {"version":"types/0.2","root":{"record":{
+      "accent":{"optional":{"record":{"color":"string"}}},
+      "weight":"int","width":"int"
+    }}},
+    "components": {"Swatch":{
+      "params":{"style":{"record":{"ink":"string"}}},
+      "body":{"kind":"rect","id":"fill","x":0,"y":0,"width":{"cel":"box.width"},"height":{"cel":"box.height"},"fill":{"cel":"props.style.ink"}}
+    }},
+    "outputs":[{"id":"print","width":103,"height":36,"layout":{"kind":"single"},
+      "body":{"kind":"tracks","axis":"x","id":"strip","padding":[2,3,4,5],"gap":3,
+        "children":[
+          {"fr":1,"min":5,"body":{"kind":"use","component":"Swatch","id":"left","args":{"style":{"fields":{"ink":"#132828"}}}}},
+          {"when":{"cel":"present(root.accent)"},"size":{"cel":"root.width"},
+           "body":{"kind":"scope","id":"accent","as":"a","value":{"cel":"root.accent"},
+             "body":{"kind":"use","component":"Swatch","id":"center","args":{"style":{"fields":{"ink":{"cel":"a.color"}}}}}}},
+          {"fr":{"cel":"root.weight"},"min":7,"body":{"kind":"use","component":"Swatch","id":"right","args":{"style":{"fields":{"ink":"#476967"}}}}}
+        ]}
+    }]
+  },
+  "cases":[
+    {"data":{"width":0,"accent":null,"weight":2},"xWidth":[[2,32],[37,62]]},
+    {"data":{"width":11,"accent":{"color":"#ABCDEF"},"weight":2},"xWidth":[[2,27],[32,11],[46,53]]},
+    {"data":{"width":80,"accent":{"color":"#ABCDEF"},"weight":1},"error":"TRACK_BOUNDS"},
+    {"data":{"width":0,"accent":null,"weight":0},"error":"PROPERTY_RANGE"}
+  ]
+}

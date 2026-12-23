@@ -1,0 +1,543 @@
+{
+  "version": "design/0.3",
+  "expression": "cel-core/0.1",
+  "schema": {
+    "version": "types/0.1",
+    "root": {
+      "record": {
+        "width": "int",
+        "events": {
+          "map": {
+            "record": {
+              "name": {
+                "map": "string",
+                "key": "string",
+                "max": 5
+              },
+              "ink": "string",
+              "hall": "string"
+            }
+          },
+          "key": {
+            "id": "Work"
+          },
+          "max": 100
+        },
+        "slots": {
+          "list": {
+            "record": {
+              "id": "string",
+              "event": {
+                "id": "Work"
+              },
+              "locale": "string",
+              "number": "string",
+              "hour": "string",
+              "feature": "bool"
+            }
+          },
+          "max": 1000
+        }
+      }
+    }
+  },
+  "resources": {
+    "song": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/song.ttf",
+      "sha256": "5edef062dcd06723d9443bd2c3a9a2b355668c498d83cf2c4306aae5861e10b9"
+    },
+    "latin": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/latin.ttf",
+      "sha256": "3f927b7b801d4e9ea73616597dbd48d57c2ef1620bc6d2397505d53471f336de"
+    },
+    "arabic": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/arabic.ttf",
+      "sha256": "90ecd1b8805dbcad57e9dbe0064b519fecc9ace4ffc712dfce8b771b67daadf3"
+    }
+  },
+  "components": {
+    "Index": {
+      "params": {
+        "number": "string",
+        "highlight": "bool"
+      },
+      "body": {
+        "kind": "group",
+        "id": "stampFace",
+        "children": [
+          {
+            "kind": "rect",
+            "id": "numberBox",
+            "x": 0,
+            "y": 0,
+            "width": {
+              "cel": "box.width"
+            },
+            "height": {
+              "cel": "box.height"
+            },
+            "fill": "#171D24"
+          },
+          {
+            "id": "serial",
+            "kind": "story",
+            "frames": "box",
+            "lineHeight": 18000,
+            "baseline": 12300,
+            "direction": "auto",
+            "align": "center",
+            "spans": [
+              {
+                "text": {
+                  "cel": "props.number"
+                },
+                "size": 8100,
+                "fill": "#F3F0E1",
+                "fonts": [
+                  "latin"
+                ],
+                "language": "en"
+              }
+            ]
+          },
+          {
+            "kind": "circle",
+            "id": "goldPin",
+            "cx": 16200,
+            "cy": 1950,
+            "r": 950,
+            "fill": "#F9CD48",
+            "when": {
+              "cel": "props.highlight"
+            }
+          }
+        ]
+      }
+    },
+    "Card": {
+      "params": {
+        "no": "string",
+        "title": "string",
+        "sub": "string",
+        "ink": "string",
+        "hall": "string",
+        "time": "string",
+        "featured": "bool"
+      },
+      "body": {
+        "kind": "group",
+        "id": "cardSurface",
+        "children": [
+          {
+            "kind": "rect",
+            "id": "cardFill",
+            "x": 0,
+            "y": 0,
+            "width": {
+              "cel": "box.width"
+            },
+            "height": {
+              "cel": "box.height"
+            },
+            "fill": {
+              "cel": "props.ink"
+            }
+          },
+          {
+            "id": "slots",
+            "kind": "constraints",
+            "children": [
+              {
+                "body": {
+                  "id": "name",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 14000,
+                  "baseline": 10500,
+                  "direction": "auto",
+                  "align": "start",
+                  "spans": [
+                    {
+                      "text": {
+                        "cel": "props.title"
+                      },
+                      "size": 8920,
+                      "fill": "#171D24",
+                      "fonts": [
+                        "song",
+                        "latin"
+                      ],
+                      "language": "zh"
+                    }
+                  ]
+                },
+                "horizontal": {
+                  "start": 6000,
+                  "end": 5000
+                },
+                "vertical": {
+                  "start": 4400,
+                  "after": "badge",
+                  "size": 14000
+                }
+              },
+              {
+                "body": {
+                  "kind": "use",
+                  "id": "badge",
+                  "component": "Index",
+                  "args": {
+                    "number": {
+                      "cel": "props.no"
+                    },
+                    "highlight": {
+                      "cel": "props.featured"
+                    }
+                  }
+                },
+                "horizontal": {
+                  "start": 5700,
+                  "size": 18000
+                },
+                "vertical": {
+                  "start": 5800,
+                  "size": 18000
+                }
+              },
+              {
+                "body": {
+                  "id": "dayTime",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 18000,
+                  "baseline": 11900,
+                  "direction": "auto",
+                  "align": "end",
+                  "spans": [
+                    {
+                      "text": {
+                        "cel": "props.time"
+                      },
+                      "size": 7320,
+                      "fill": "#171D24",
+                      "fonts": [
+                        "latin"
+                      ],
+                      "language": "en"
+                    }
+                  ]
+                },
+                "horizontal": {
+                  "after": "badge",
+                  "start": 5200,
+                  "end": 6500
+                },
+                "vertical": {
+                  "start": 5800,
+                  "size": 18000
+                }
+              },
+              {
+                "body": {
+                  "id": "translation",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 12700,
+                  "baseline": 7800,
+                  "direction": "auto",
+                  "align": "start",
+                  "spans": [
+                    {
+                      "text": {
+                        "cel": "props.sub"
+                      },
+                      "size": 4420,
+                      "fill": "#171D24",
+                      "fonts": [
+                        "latin",
+                        "arabic"
+                      ],
+                      "language": "ar"
+                    }
+                  ]
+                },
+                "horizontal": {
+                  "start": 6200,
+                  "end": 5200
+                },
+                "vertical": {
+                  "after": "name",
+                  "start": 0,
+                  "size": 12700
+                }
+              },
+              {
+                "body": {
+                  "kind": "rect",
+                  "id": "separator",
+                  "x": 0,
+                  "y": 0,
+                  "width": {
+                    "cel": "box.width"
+                  },
+                  "height": 360,
+                  "fill": "#171D24"
+                },
+                "horizontal": {
+                  "start": 6200,
+                  "end": 6200
+                },
+                "vertical": {
+                  "end": 17600,
+                  "size": 360
+                }
+              },
+              {
+                "body": {
+                  "id": "place",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 11400,
+                  "baseline": 7300,
+                  "direction": "auto",
+                  "align": "start",
+                  "spans": [
+                    {
+                      "text": {
+                        "cel": "props.hall"
+                      },
+                      "size": 3180,
+                      "fill": "#171D24",
+                      "fonts": [
+                        "latin"
+                      ],
+                      "language": "en"
+                    }
+                  ]
+                },
+                "horizontal": {
+                  "start": 6200,
+                  "size": 34500
+                },
+                "vertical": {
+                  "end": 3700,
+                  "size": 11400
+                }
+              },
+              {
+                "body": {
+                  "id": "mark",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 11400,
+                  "baseline": 7300,
+                  "direction": "auto",
+                  "align": "end",
+                  "spans": [
+                    {
+                      "text": "PORT  /  08",
+                      "size": 3070,
+                      "fill": "#171D24",
+                      "fonts": [
+                        "latin"
+                      ],
+                      "language": "en"
+                    }
+                  ]
+                },
+                "horizontal": {
+                  "end": 6200,
+                  "size": 28400
+                },
+                "vertical": {
+                  "end": 3700,
+                  "size": 11400
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "outputs": [
+    {
+      "id": "passes",
+      "width": {
+        "cel": "root.width"
+      },
+      "height": 295000,
+      "layout": {
+        "kind": "grid",
+        "rows": 3,
+        "columns": 2,
+        "padding": [
+          11000,
+          33400,
+          11000,
+          17500
+        ],
+        "gap": [
+          4500,
+          4500
+        ]
+      },
+      "repeat": {
+        "list": "root.slots",
+        "as": "s",
+        "key": "s.id"
+      },
+      "body": {
+        "kind": "use",
+        "id": "pass",
+        "component": "Card",
+        "args": {
+          "no": {
+            "cel": "s.number"
+          },
+          "title": {
+            "cel": "root.events[s.event].name['zh']"
+          },
+          "sub": {
+            "cel": "s.locale in root.events[s.event].name ? root.events[s.event].name[s.locale] : root.events[s.event].name['en']"
+          },
+          "ink": {
+            "cel": "root.events[s.event].ink"
+          },
+          "hall": {
+            "cel": "root.events[s.event].hall"
+          },
+          "time": {
+            "cel": "s.hour"
+          },
+          "featured": {
+            "cel": "s.feature"
+          }
+        }
+      },
+      "background": {
+        "kind": "group",
+        "id": "sheet",
+        "children": [
+          {
+            "kind": "rect",
+            "id": "sheetPaper",
+            "x": 0,
+            "y": 0,
+            "width": {
+              "cel": "box.width"
+            },
+            "height": {
+              "cel": "box.height"
+            },
+            "fill": "#171D24"
+          },
+          {
+            "id": "mast",
+            "kind": "constraints",
+            "children": [
+              {
+                "body": {
+                  "id": "mastName",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 18200,
+                  "baseline": 13100,
+                  "direction": "auto",
+                  "align": "start",
+                  "spans": [
+                    {
+                      "text": "PORT   /   08",
+                      "size": 9200,
+                      "fill": "#F3F0E1",
+                      "fonts": [
+                        "latin"
+                      ],
+                      "language": "en"
+                    }
+                  ]
+                },
+                "horizontal": {
+                  "start": 11500,
+                  "size": 78000
+                },
+                "vertical": {
+                  "start": 8200,
+                  "size": 18200
+                }
+              },
+              {
+                "body": {
+                  "id": "mastBrand",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 18200,
+                  "baseline": 11600,
+                  "direction": "auto",
+                  "align": "end",
+                  "spans": [
+                    {
+                      "text": "城市艺术节   演出通行证",
+                      "size": 4080,
+                      "fill": "#F3F0E1",
+                      "fonts": [
+                        "song",
+                        "latin"
+                      ],
+                      "language": "zh"
+                    }
+                  ]
+                },
+                "horizontal": {
+                  "after": "mastName",
+                  "start": 6800,
+                  "end": 11800
+                },
+                "vertical": {
+                  "start": 8200,
+                  "size": 18200
+                }
+              },
+              {
+                "body": {
+                  "id": "mastBottom",
+                  "kind": "story",
+                  "frames": "box",
+                  "lineHeight": 9400,
+                  "baseline": 6600,
+                  "direction": "auto",
+                  "align": "start",
+                  "spans": [
+                    {
+                      "text": "PORT ARTS FESTIVAL     +     CITY EDITION                           OCTOBER 2026",
+                      "size": 2850,
+                      "fill": "#F3F0E1",
+                      "fonts": [
+                        "latin"
+                      ],
+                      "language": "en"
+                    }
+                  ]
+                },
+                "horizontal": {
+                  "start": 11200,
+                  "end": 10600
+                },
+                "vertical": {
+                  "end": 4300,
+                  "size": 9400
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

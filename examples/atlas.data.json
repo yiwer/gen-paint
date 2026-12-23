@@ -1,0 +1,573 @@
+{
+  "columns": 2,
+  "gap": 6000,
+  "minLevel": 5,
+  "lang": "en",
+  "edition": "SAMPLE SERIES     /     08",
+  "titleSize": 8150,
+  "sites": {
+    "port": {
+      "name": "港口",
+      "translation": {
+        "en": "THE HARBOUR",
+        "fr": "LE PORT"
+      },
+      "tint": "#FFEDDD",
+      "edge": "#FFD9BF",
+      "ink": "#C23819",
+      "accent": "#243C66"
+    },
+    "park": {
+      "name": "森林公园",
+      "translation": {
+        "en": "WOODLAND PARK",
+        "fr": "PARC FORESTIER"
+      },
+      "tint": "#E4F3DC",
+      "edge": "#C8E9CD",
+      "ink": "#176149",
+      "accent": "#E05322"
+    },
+    "library": {
+      "name": "图书馆",
+      "translation": {
+        "en": "THE LIBRARY",
+        "fr": "LA BIBLIOTHÈQUE"
+      },
+      "tint": "#EBE6FF",
+      "edge": "#DCD4FF",
+      "ink": "#5644AD",
+      "accent": "#ED512D"
+    },
+    "coast": {
+      "name": "海岸灯塔",
+      "translation": {
+        "en": "COASTAL BEACON",
+        "fr": "PHARE DU LITTORAL"
+      },
+      "tint": "#DFEFFD",
+      "edge": "#B9DDF9",
+      "ink": "#164F99",
+      "accent": "#DB421F"
+    },
+    "market": {
+      "name": "集市",
+      "translation": {
+        "en": "THE MARKET"
+      },
+      "tint": "#FFF2C6",
+      "edge": "#F4E192",
+      "ink": "#785103",
+      "accent": "#C93816"
+    }
+  },
+  "sessions": [
+    {
+      "take": "rec-70",
+      "time": "05:10",
+      "site": "port",
+      "category": "HARBOUR",
+      "publish": true,
+      "tags": [
+        {
+          "key": "area",
+          "caption": "HARBOUR"
+        },
+        {
+          "key": "type",
+          "caption": "FERRY"
+        },
+        {
+          "key": "period",
+          "caption": "DAWN"
+        }
+      ],
+      "samples": [
+        {"id": "t0", "level": 42, "active": true},
+        {"id": "t1", "level": 69, "active": true},
+        {"id": "t2", "level": 57, "active": true},
+        {"id": "t3", "level": 42, "active": true},
+        {"id": "t4", "level": 65, "active": true},
+        {"id": "t5", "level": 90, "active": false},
+        {"id": "t6", "level": 75, "active": true},
+        {"id": "t7", "level": 53, "active": true},
+        {"id": "t8", "level": 69, "active": true},
+        {"id": "t9", "level": 89, "active": true},
+        {"id": "t10", "level": 69, "active": true},
+        {"id": "t11", "level": 40, "active": true},
+        {"id": "t12", "level": 49, "active": true},
+        {"id": "t13", "level": 66, "active": true},
+        {"id": "t14", "level": 45, "active": true},
+        {"id": "t15", "level": 14, "active": true},
+        {"id": "t16", "level": 20, "active": true},
+        {"id": "t17", "level": 39, "active": true},
+        {"id": "t18", "level": 23, "active": true},
+        {"id": "t19", "level": 4, "active": true},
+        {"id": "t20", "level": 4, "active": true},
+        {"id": "t21", "level": 29, "active": true},
+        {"id": "t22", "level": 22, "active": true},
+        {"id": "t23", "level": 4, "active": true},
+        {"id": "t24", "level": 11, "active": false},
+        {"id": "t25", "level": 44, "active": true},
+        {"id": "t26", "level": 43, "active": true},
+        {"id": "t27", "level": 23, "active": true},
+        {"id": "t28", "level": 36, "active": true},
+        {"id": "t29", "level": 70, "active": true},
+        {"id": "t30", "level": 72, "active": true},
+        {"id": "t31", "level": 49, "active": true},
+        {"id": "t32", "level": 57, "active": true},
+        {"id": "t33", "level": 87, "active": true},
+        {"id": "t34", "level": 86, "active": true},
+        {"id": "t35", "level": 57, "active": true},
+        {"id": "t36", "level": 57, "active": true},
+        {"id": "t37", "level": 81, "active": true},
+        {"id": "t38", "level": 76, "active": true},
+        {"id": "t39", "level": 42, "active": true}
+      ]
+    },
+    {
+      "take": "rec-71",
+      "time": "06:40",
+      "site": "park",
+      "category": "FOREST",
+      "publish": true,
+      "tags": [
+        {
+          "key": "area",
+          "caption": "FOREST"
+        },
+        {
+          "key": "type",
+          "caption": "BIRDS"
+        },
+        {
+          "key": "period",
+          "caption": "MORNING"
+        }
+      ],
+      "samples": [
+        {"id": "t0", "level": 84, "active": true},
+        {"id": "t1", "level": 76, "active": true},
+        {"id": "t2", "level": 54, "active": true},
+        {"id": "t3", "level": 66, "active": true},
+        {"id": "t4", "level": 89, "active": true},
+        {"id": "t5", "level": 74, "active": true},
+        {"id": "t6", "level": 42, "active": true},
+        {"id": "t7", "level": 44, "active": true},
+        {"id": "t8", "level": 62, "active": true},
+        {"id": "t9", "level": 44, "active": true},
+        {"id": "t10", "level": 9, "active": true},
+        {"id": "t11", "level": 11, "active": false},
+        {"id": "t12", "level": 32, "active": true},
+        {"id": "t13", "level": 22, "active": true},
+        {"id": "t14", "level": 4, "active": true},
+        {"id": "t15", "level": 4, "active": true},
+        {"id": "t16", "level": 33, "active": true},
+        {"id": "t17", "level": 34, "active": true},
+        {"id": "t18", "level": 14, "active": true},
+        {"id": "t19", "level": 26, "active": true},
+        {"id": "t20", "level": 62, "active": true},
+        {"id": "t21", "level": 68, "active": true},
+        {"id": "t22", "level": 47, "active": true},
+        {"id": "t23", "level": 54, "active": true},
+        {"id": "t24", "level": 86, "active": true},
+        {"id": "t25", "level": 87, "active": true},
+        {"id": "t26", "level": 58, "active": true},
+        {"id": "t27", "level": 54, "active": true},
+        {"id": "t28", "level": 76, "active": true},
+        {"id": "t29", "level": 71, "active": true},
+        {"id": "t30", "level": 35, "active": false},
+        {"id": "t31", "level": 23, "active": true},
+        {"id": "t32", "level": 43, "active": true},
+        {"id": "t33", "level": 39, "active": true},
+        {"id": "t34", "level": 6, "active": true},
+        {"id": "t35", "level": 4, "active": true},
+        {"id": "t36", "level": 22, "active": true},
+        {"id": "t37", "level": 29, "active": true},
+        {"id": "t38", "level": 5, "active": true},
+        {"id": "t39", "level": 4, "active": true},
+        {"id": "t40", "level": 35, "active": true},
+        {"id": "t41", "level": 52, "active": true},
+        {"id": "t42", "level": 35, "active": true},
+        {"id": "t43", "level": 33, "active": true},
+        {"id": "t44", "level": 67, "active": true},
+        {"id": "t45", "level": 84, "active": true},
+        {"id": "t46", "level": 64, "active": true},
+        {"id": "t47", "level": 54, "active": true}
+      ]
+    },
+    {
+      "take": "hold",
+      "time": "09:10",
+      "site": "unlisted",
+      "category": "PENDING",
+      "publish": false,
+      "tags": [],
+      "samples": []
+    },
+    {
+      "take": "rec-72",
+      "time": "09:30",
+      "site": "library",
+      "category": "INDOOR",
+      "publish": true,
+      "tags": [
+        {
+          "key": "area",
+          "caption": "INDOOR"
+        },
+        {
+          "key": "type",
+          "caption": "PAPER"
+        },
+        {
+          "key": "period",
+          "caption": "MORNING"
+        }
+      ],
+      "samples": [
+        {"id": "t0", "level": 15, "active": true},
+        {"id": "t1", "level": 19, "active": true},
+        {"id": "t2", "level": 16, "active": true},
+        {"id": "t3", "level": 19, "active": true},
+        {"id": "t4", "level": 16, "active": true},
+        {"id": "t5", "level": 19, "active": true},
+        {"id": "t6", "level": 68, "active": true},
+        {"id": "t7", "level": 18, "active": true},
+        {"id": "t8", "level": 17, "active": true},
+        {"id": "t9", "level": 18, "active": true},
+        {"id": "t10", "level": 17, "active": true},
+        {"id": "t11", "level": 18, "active": true},
+        {"id": "t12", "level": 18, "active": true},
+        {"id": "t13", "level": 17, "active": true},
+        {"id": "t14", "level": 18, "active": true},
+        {"id": "t15", "level": 69, "active": true},
+        {"id": "t16", "level": 18, "active": true},
+        {"id": "t17", "level": 17, "active": false},
+        {"id": "t18", "level": 19, "active": true},
+        {"id": "t19", "level": 16, "active": true},
+        {"id": "t20", "level": 19, "active": true},
+        {"id": "t21", "level": 16, "active": true},
+        {"id": "t22", "level": 19, "active": true},
+        {"id": "t23", "level": 15, "active": true},
+        {"id": "t24", "level": 71, "active": true},
+        {"id": "t25", "level": 15, "active": true},
+        {"id": "t26", "level": 20, "active": true},
+        {"id": "t27", "level": 14, "active": true},
+        {"id": "t28", "level": 20, "active": true},
+        {"id": "t29", "level": 14, "active": true},
+        {"id": "t30", "level": 20, "active": true},
+        {"id": "t31", "level": 14, "active": true}
+      ]
+    },
+    {
+      "take": "rec-73",
+      "time": "12:50",
+      "site": "coast",
+      "category": "COAST",
+      "publish": true,
+      "tags": [
+        {
+          "key": "area",
+          "caption": "COAST"
+        },
+        {
+          "key": "type",
+          "caption": "WAVES"
+        },
+        {
+          "key": "period",
+          "caption": "NOON"
+        }
+      ],
+      "samples": [
+        {"id": "t0", "level": 33, "active": true},
+        {"id": "t1", "level": 20, "active": true},
+        {"id": "t2", "level": 19, "active": true},
+        {"id": "t3", "level": 15, "active": true},
+        {"id": "t4", "level": 7, "active": false},
+        {"id": "t5", "level": 12, "active": true},
+        {"id": "t6", "level": 31, "active": true},
+        {"id": "t7", "level": 45, "active": true},
+        {"id": "t8", "level": 51, "active": true},
+        {"id": "t9", "level": 63, "active": true},
+        {"id": "t10", "level": 82, "active": true},
+        {"id": "t11", "level": 90, "active": true},
+        {"id": "t12", "level": 83, "active": true},
+        {"id": "t13", "level": 76, "active": true},
+        {"id": "t14", "level": 75, "active": true},
+        {"id": "t15", "level": 65, "active": true},
+        {"id": "t16", "level": 43, "active": true},
+        {"id": "t17", "level": 26, "active": true},
+        {"id": "t18", "level": 22, "active": true},
+        {"id": "t19", "level": 18, "active": true},
+        {"id": "t20", "level": 8, "active": true},
+        {"id": "t21", "level": 7, "active": true},
+        {"id": "t22", "level": 23, "active": true},
+        {"id": "t23", "level": 39, "active": false},
+        {"id": "t24", "level": 45, "active": true},
+        {"id": "t25", "level": 55, "active": true},
+        {"id": "t26", "level": 75, "active": true},
+        {"id": "t27", "level": 88, "active": true},
+        {"id": "t28", "level": 85, "active": true},
+        {"id": "t29", "level": 78, "active": true},
+        {"id": "t30", "level": 78, "active": true},
+        {"id": "t31", "level": 72, "active": true},
+        {"id": "t32", "level": 52, "active": true},
+        {"id": "t33", "level": 33, "active": true},
+        {"id": "t34", "level": 26, "active": true},
+        {"id": "t35", "level": 22, "active": true},
+        {"id": "t36", "level": 11, "active": true},
+        {"id": "t37", "level": 5, "active": true},
+        {"id": "t38", "level": 16, "active": true},
+        {"id": "t39", "level": 32, "active": true},
+        {"id": "t40", "level": 40, "active": true},
+        {"id": "t41", "level": 48, "active": true},
+        {"id": "t42", "level": 67, "active": false},
+        {"id": "t43", "level": 84, "active": true}
+      ]
+    },
+    {
+      "take": "rec-74",
+      "time": "14:00",
+      "site": "market",
+      "category": "MARKET",
+      "publish": true,
+      "tags": [
+        {
+          "key": "area",
+          "caption": "MARKET"
+        },
+        {
+          "key": "type",
+          "caption": "VOICES"
+        },
+        {
+          "key": "period",
+          "caption": "DAY"
+        }
+      ],
+      "samples": [
+        {"id": "t0", "level": 4, "active": true},
+        {"id": "t1", "level": 31, "active": true},
+        {"id": "t2", "level": 52, "active": true},
+        {"id": "t3", "level": 39, "active": true},
+        {"id": "t4", "level": 41, "active": true},
+        {"id": "t5", "level": 76, "active": true},
+        {"id": "t6", "level": 91, "active": true},
+        {"id": "t7", "level": 65, "active": true},
+        {"id": "t8", "level": 46, "active": true},
+        {"id": "t9", "level": 60, "active": true},
+        {"id": "t10", "level": 60, "active": false},
+        {"id": "t11", "level": 23, "active": true},
+        {"id": "t12", "level": 4, "active": true},
+        {"id": "t13", "level": 16, "active": true},
+        {"id": "t14", "level": 31, "active": true},
+        {"id": "t15", "level": 13, "active": true},
+        {"id": "t16", "level": 7, "active": true},
+        {"id": "t17", "level": 42, "active": true},
+        {"id": "t18", "level": 72, "active": true},
+        {"id": "t19", "level": 62, "active": true},
+        {"id": "t20", "level": 51, "active": true},
+        {"id": "t21", "level": 74, "active": true},
+        {"id": "t22", "level": 89, "active": true},
+        {"id": "t23", "level": 61, "active": true},
+        {"id": "t24", "level": 29, "active": true},
+        {"id": "t25", "level": 35, "active": true},
+        {"id": "t26", "level": 44, "active": true},
+        {"id": "t27", "level": 16, "active": true},
+        {"id": "t28", "level": 4, "active": true},
+        {"id": "t29", "level": 11, "active": false},
+        {"id": "t30", "level": 40, "active": true},
+        {"id": "t31", "level": 34, "active": true},
+        {"id": "t32", "level": 24, "active": true},
+        {"id": "t33", "level": 53, "active": true},
+        {"id": "t34", "level": 86, "active": true},
+        {"id": "t35", "level": 77, "active": true},
+        {"id": "t36", "level": 53, "active": true},
+        {"id": "t37", "level": 61, "active": true}
+      ]
+    },
+    {
+      "take": "rec-75",
+      "time": "17:40",
+      "site": "port",
+      "category": "HARBOUR",
+      "publish": true,
+      "tags": [
+        {
+          "key": "area",
+          "caption": "HARBOUR"
+        },
+        {
+          "key": "type",
+          "caption": "BELLS"
+        },
+        {
+          "key": "period",
+          "caption": "DUSK"
+        }
+      ],
+      "samples": [
+        {"id": "t0", "level": 71, "active": true},
+        {"id": "t1", "level": 92, "active": true},
+        {"id": "t2", "level": 68, "active": true},
+        {"id": "t3", "level": 44, "active": true},
+        {"id": "t4", "level": 54, "active": true},
+        {"id": "t5", "level": 56, "active": true},
+        {"id": "t6", "level": 21, "active": true},
+        {"id": "t7", "level": 4, "active": true},
+        {"id": "t8", "level": 12, "active": true},
+        {"id": "t9", "level": 35, "active": true},
+        {"id": "t10", "level": 25, "active": true},
+        {"id": "t11", "level": 19, "active": true},
+        {"id": "t12", "level": 53, "active": true},
+        {"id": "t13", "level": 86, "active": true},
+        {"id": "t14", "level": 74, "active": true},
+        {"id": "t15", "level": 52, "active": true},
+        {"id": "t16", "level": 63, "active": false},
+        {"id": "t17", "level": 72, "active": true},
+        {"id": "t18", "level": 41, "active": true},
+        {"id": "t19", "level": 4, "active": true},
+        {"id": "t20", "level": 11, "active": true},
+        {"id": "t21", "level": 31, "active": true},
+        {"id": "t22", "level": 19, "active": true},
+        {"id": "t23", "level": 5, "active": true},
+        {"id": "t24", "level": 32, "active": true},
+        {"id": "t25", "level": 72, "active": true},
+        {"id": "t26", "level": 71, "active": true},
+        {"id": "t27", "level": 53, "active": true},
+        {"id": "t28", "level": 65, "active": true},
+        {"id": "t29", "level": 84, "active": true},
+        {"id": "t30", "level": 62, "active": true},
+        {"id": "t31", "level": 21, "active": true},
+        {"id": "t32", "level": 17, "active": true},
+        {"id": "t33", "level": 33, "active": true},
+        {"id": "t34", "level": 20, "active": true}
+      ]
+    },
+    {
+      "take": "rec-76",
+      "time": "19:20",
+      "site": "park",
+      "category": "FOREST",
+      "publish": true,
+      "tags": [
+        {
+          "key": "area",
+          "caption": "FOREST"
+        },
+        {
+          "key": "type",
+          "caption": "WIND"
+        },
+        {
+          "key": "period",
+          "caption": "EVENING"
+        }
+      ],
+      "samples": [
+        {"id": "t0", "level": 58, "active": true},
+        {"id": "t1", "level": 25, "active": true},
+        {"id": "t2", "level": 4, "active": true},
+        {"id": "t3", "level": 9, "active": false},
+        {"id": "t4", "level": 37, "active": true},
+        {"id": "t5", "level": 34, "active": true},
+        {"id": "t6", "level": 27, "active": true},
+        {"id": "t7", "level": 58, "active": true},
+        {"id": "t8", "level": 91, "active": true},
+        {"id": "t9", "level": 77, "active": true},
+        {"id": "t10", "level": 46, "active": true},
+        {"id": "t11", "level": 47, "active": true},
+        {"id": "t12", "level": 55, "active": true},
+        {"id": "t13", "level": 28, "active": true},
+        {"id": "t14", "level": 4, "active": true},
+        {"id": "t15", "level": 5, "active": true},
+        {"id": "t16", "level": 38, "active": true},
+        {"id": "t17", "level": 41, "active": true},
+        {"id": "t18", "level": 31, "active": true},
+        {"id": "t19", "level": 55, "active": true},
+        {"id": "t20", "level": 90, "active": true},
+        {"id": "t21", "level": 81, "active": true},
+        {"id": "t22", "level": 47, "active": false},
+        {"id": "t23", "level": 40, "active": true},
+        {"id": "t24", "level": 51, "active": true},
+        {"id": "t25", "level": 31, "active": true},
+        {"id": "t26", "level": 4, "active": true},
+        {"id": "t27", "level": 4, "active": true},
+        {"id": "t28", "level": 37, "active": true},
+        {"id": "t29", "level": 47, "active": true},
+        {"id": "t30", "level": 36, "active": true},
+        {"id": "t31", "level": 52, "active": true},
+        {"id": "t32", "level": 87, "active": true},
+        {"id": "t33", "level": 85, "active": true},
+        {"id": "t34", "level": 48, "active": true},
+        {"id": "t35", "level": 34, "active": true},
+        {"id": "t36", "level": 45, "active": true},
+        {"id": "t37", "level": 33, "active": true},
+        {"id": "t38", "level": 4, "active": true},
+        {"id": "t39", "level": 4, "active": true},
+        {"id": "t40", "level": 35, "active": true},
+        {"id": "t41", "level": 53, "active": false},
+        {"id": "t42", "level": 42, "active": true},
+        {"id": "t43", "level": 50, "active": true},
+        {"id": "t44", "level": 84, "active": true}
+      ]
+    },
+    {
+      "take": "rec-77",
+      "time": "22:15",
+      "site": "coast",
+      "category": "COAST",
+      "publish": true,
+      "tags": [
+        {
+          "key": "area",
+          "caption": "COAST"
+        },
+        {
+          "key": "type",
+          "caption": "WAVES"
+        },
+        {
+          "key": "period",
+          "caption": "NIGHT"
+        }
+      ],
+      "samples": [
+        {"id": "t0", "level": 37, "active": true},
+        {"id": "t1", "level": 29, "active": true},
+        {"id": "t2", "level": 57, "active": true},
+        {"id": "t3", "level": 91, "active": true},
+        {"id": "t4", "level": 79, "active": true},
+        {"id": "t5", "level": 42, "active": true},
+        {"id": "t6", "level": 35, "active": true},
+        {"id": "t7", "level": 44, "active": true},
+        {"id": "t8", "level": 24, "active": true},
+        {"id": "t9", "level": 4, "active": false},
+        {"id": "t10", "level": 8, "active": true},
+        {"id": "t11", "level": 50, "active": true},
+        {"id": "t12", "level": 62, "active": true},
+        {"id": "t13", "level": 49, "active": true},
+        {"id": "t14", "level": 61, "active": true},
+        {"id": "t15", "level": 86, "active": true},
+        {"id": "t16", "level": 70, "active": true},
+        {"id": "t17", "level": 25, "active": true},
+        {"id": "t18", "level": 11, "active": true},
+        {"id": "t19", "level": 28, "active": true},
+        {"id": "t20", "level": 25, "active": true},
+        {"id": "t21", "level": 6, "active": true},
+        {"id": "t22", "level": 22, "active": true},
+        {"id": "t23", "level": 68, "active": true},
+        {"id": "t24", "level": 82, "active": true},
+        {"id": "t25", "level": 60, "active": true},
+        {"id": "t26", "level": 53, "active": true},
+        {"id": "t27", "level": 68, "active": true},
+        {"id": "t28", "level": 53, "active": false},
+        {"id": "t29", "level": 9, "active": true},
+        {"id": "t30", "level": 4, "active": true},
+        {"id": "t31", "level": 24, "active": true}
+      ]
+    }
+  ]
+}

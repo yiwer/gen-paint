@@ -1,0 +1,1105 @@
+{
+  "version": "design/0.5",
+  "expression": "cel-core/0.3",
+  "schema": {
+    "version": "types/0.2",
+    "root": {
+      "record": {
+        "shops": {
+          "map": "string",
+          "key": {
+            "id": "Store"
+          },
+          "max": 32
+        },
+        "start": "date",
+        "end": "date",
+        "summary": "string",
+        "pageHeight": "int",
+        "products": {
+          "map": {
+            "record": {
+              "name": "string",
+              "zh": "string",
+              "price": {
+                "decimal": 2,
+                "unit": "CNY"
+              }
+            }
+          },
+          "key": {
+            "id": "Product"
+          },
+          "max": 1000
+        },
+        "sales": {
+          "list": {
+            "record": {
+              "id": "string",
+              "sku": {
+                "id": "Product"
+              },
+              "shop": {
+                "id": "Store"
+              },
+              "day": "date",
+              "units": "int",
+              "override": {
+                "optional": {
+                  "decimal": 2,
+                  "unit": "CNY"
+                }
+              },
+              "posted": "bool",
+              "note": "string"
+            }
+          },
+          "max": 10000
+        }
+      }
+    }
+  },
+  "resources": {
+    "han": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/han.ttf",
+      "sha256": "bd04fe1776c5cdfbccfbdfce22da869d7089558a006acdbd6166a916b729747d"
+    },
+    "latin": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/latin.ttf",
+      "sha256": "3f927b7b801d4e9ea73616597dbd48d57c2ef1620bc6d2397505d53471f336de"
+    }
+  },
+  "views": [
+    {
+      "as": "lines",
+      "from": { "cel": "root.sales" },
+      "item": "sale",
+      "where": { "cel": "sale.posted && sale.day >= root.start && sale.day <= root.end" },
+      "select": {
+        "as": "line",
+        "fields": {
+          "number": { "cel": "sale.id" },
+          "branch": { "cel": "sale.shop" },
+          "date": { "cel": "sale.day" },
+          "qty": { "cel": "sale.units" },
+          "name": { "cel": "root.products[sale.sku].name" },
+          "note": { "cel": "sale.note" },
+          "rate": { "cel": "orValue(sale.override, root.products[sale.sku].price)" },
+          "value": { "cel": "orValue(sale.override, root.products[sale.sku].price) * sale.units" }
+        }
+      },
+      "orderBy": [
+        {
+          "value": { "cel": "line.date" },
+          "direction": "asc"
+        },
+        {
+          "value": { "cel": "line.number" },
+          "direction": "asc"
+        }
+      ],
+      "groupBy": { "cel": "line.branch" },
+      "aggregates": {
+        "units": {
+          "op": "sum",
+          "value": { "cel": "line.qty" }
+        },
+        "net": {
+          "op": "sum",
+          "value": { "cel": "line.value" }
+        },
+        "highest": {
+          "op": "max",
+          "value": { "cel": "line.value" }
+        },
+        "lowest": {
+          "op": "min",
+          "value": { "cel": "line.value" }
+        }
+      }
+    },
+    {
+      "as": "branches",
+      "from": { "cel": "views.lines.groups" },
+      "item": "branch",
+      "orderBy": [
+        {
+          "value": { "cel": "branch.total.net" },
+          "direction": "desc"
+        },
+        {
+          "value": { "cel": "root.shops[branch.key]" },
+          "direction": "asc"
+        }
+      ],
+      "aggregates": {
+        "net": {
+          "op": "sum",
+          "value": { "cel": "branch.total.net" }
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "id": "ledger",
+      "width": 210000,
+      "height": { "cel": "root.pageHeight" },
+      "layout": {
+        "kind": "stream",
+        "padding": [12000, 55800, 12000, 16600],
+        "gap": 700,
+        "maxPages": 128
+      },
+      "background": {
+        "kind": "group",
+        "id": "canvas",
+        "children": [
+          {
+            "kind": "rect",
+            "id": "paper",
+            "x": 0,
+            "y": 0,
+            "width": { "cel": "box.width" },
+            "height": { "cel": "box.height" },
+            "fill": "#FFFFFF"
+          },
+          {
+            "kind": "rect",
+            "id": "signal",
+            "x": 12000,
+            "y": 10900,
+            "width": 2000,
+            "height": 11400,
+            "fill": "#203C9B"
+          },
+          {
+            "kind": "story",
+            "id": "reportTitle",
+            "frames": [
+              [17300, 8800, 60000, 14928]
+            ],
+            "lineHeight": 14928,
+            "baseline": 11009,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "销售月报",
+                "size": 9330,
+                "fill": "#131F37",
+                "language": "en",
+                "fonts": [
+                  "han",
+                  "latin"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "story",
+            "id": "titleEN",
+            "frames": [
+              [63200, 15000, 56000, 5920]
+            ],
+            "lineHeight": 5920,
+            "baseline": 4366,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "SALES LEDGER",
+                "size": 3700,
+                "fill": "#203C9B",
+                "language": "en",
+                "fonts": [
+                  "han",
+                  "latin"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "story",
+            "id": "period",
+            "frames": [
+              [133000, 10300, 65000, 9600]
+            ],
+            "lineHeight": 9600,
+            "baseline": 7080,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": { "cel": "root.summary" },
+                "size": 6000,
+                "fill": "#131F37",
+                "language": "en",
+                "fonts": [
+                  "han",
+                  "latin"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "rect",
+            "id": "summary",
+            "x": 12000,
+            "y": 28500,
+            "width": 186000,
+            "height": 21500,
+            "fill": "#203C9B"
+          },
+          {
+            "kind": "group",
+            "id": "ribbonOne",
+            "children": [
+              {
+                "kind": "story",
+                "id": "captionOne",
+                "frames": [
+                  [17500, 31500, 62000, 3920]
+                ],
+                "lineHeight": 3920,
+                "baseline": 2891,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": "SALES    /    CNY",
+                    "size": 2450,
+                    "fill": "#BFD6FE",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "story",
+                "id": "metricOne",
+                "frames": [
+                  [17500, 36500, 61500, 10064]
+                ],
+                "lineHeight": 10064,
+                "baseline": 7422,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "string(views.lines.total.net)" },
+                    "size": 6290,
+                    "fill": "#FFFFFF",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "group",
+            "id": "ribbonTwo",
+            "children": [
+              {
+                "kind": "story",
+                "id": "captionTwo",
+                "frames": [
+                  [87600, 31500, 62000, 3920]
+                ],
+                "lineHeight": 3920,
+                "baseline": 2891,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": "UNITS",
+                    "size": 2450,
+                    "fill": "#BFD6FE",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "story",
+                "id": "metricTwo",
+                "frames": [
+                  [87600, 36500, 61500, 10064]
+                ],
+                "lineHeight": 10064,
+                "baseline": 7422,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "string(views.lines.total.units)" },
+                    "size": 6290,
+                    "fill": "#FFFFFF",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "group",
+            "id": "ribbonThree",
+            "children": [
+              {
+                "kind": "story",
+                "id": "captionThree",
+                "frames": [
+                  [126000, 31500, 62000, 3920]
+                ],
+                "lineHeight": 3920,
+                "baseline": 2891,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": "ENTRIES",
+                    "size": 2450,
+                    "fill": "#BFD6FE",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "story",
+                "id": "metricThree",
+                "frames": [
+                  [126000, 36500, 61500, 10064]
+                ],
+                "lineHeight": 10064,
+                "baseline": 7422,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "string(views.lines.total.count)" },
+                    "size": 6290,
+                    "fill": "#FFFFFF",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "group",
+            "id": "ribbonFour",
+            "children": [
+              {
+                "kind": "story",
+                "id": "captionFour",
+                "frames": [
+                  [166000, 31500, 30000, 3920]
+                ],
+                "lineHeight": 3920,
+                "baseline": 2891,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": "STORES",
+                    "size": 2450,
+                    "fill": "#BFD6FE",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "story",
+                "id": "metricFour",
+                "frames": [
+                  [166000, 36500, 30000, 10064]
+                ],
+                "lineHeight": 10064,
+                "baseline": 7422,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "string(views.branches.total.count)" },
+                    "size": 6290,
+                    "fill": "#FFFFFF",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "rect",
+            "id": "tail",
+            "x": 12000,
+            "y": { "cel": "box.height - 13100" },
+            "width": 186000,
+            "height": 250,
+            "fill": "#203C9B"
+          },
+          {
+            "id": "foot",
+            "kind": "constraints",
+            "children": [
+              {
+                "horizontal": {
+                  "start": 12000,
+                  "size": 154000
+                },
+                "vertical": {
+                  "end": 4300,
+                  "size": 5800
+                },
+                "body": {
+                  "kind": "story",
+                  "id": "footText",
+                  "frames": "box",
+                  "lineHeight": 5600,
+                  "baseline": 3890,
+                  "direction": "auto",
+                  "align": "start",
+                  "spans": [
+                    {
+                      "text": "FORM   /   INTERNAL SERIES       •       模拟数据",
+                      "size": 2770,
+                      "fill": "#485757",
+                      "language": "en",
+                      "fonts": [
+                        "han",
+                        "latin"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "horizontal": {
+                  "end": 12000,
+                  "size": 30000
+                },
+                "vertical": {
+                  "end": 4300,
+                  "size": 5800
+                },
+                "body": {
+                  "kind": "story",
+                  "id": "footPage",
+                  "frames": "box",
+                  "lineHeight": 5600,
+                  "baseline": 3890,
+                  "direction": "auto",
+                  "align": "end",
+                  "spans": [
+                    {
+                      "text": { "cel": "'PAGE   /   ' + page.label" },
+                      "size": 2850,
+                      "fill": "#203C9B",
+                      "language": "en",
+                      "fonts": [
+                        "han",
+                        "latin"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "repeat": {
+        "list": { "cel": "views.branches.rows" },
+        "as": "shop",
+        "key": { "cel": "shop.key" }
+      },
+      "body": {
+        "kind": "section",
+        "id": "store",
+        "repeat": {
+          "list": { "cel": "shop.rows" },
+          "as": "tx",
+          "key": { "cel": "tx.number" },
+          "meta": "position"
+        },
+        "header": {
+          "kind": "row",
+          "id": "branchHead",
+          "cells": [
+            {
+              "width": {
+                "fr": 1
+              },
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "location",
+                "frames": "box",
+                "lineHeight": 6500,
+                "baseline": 4600,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "root.shops[shop.key]" },
+                    "size": 3700,
+                    "fill": "#203C9B",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": 49000,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "headCount",
+                "frames": "box",
+                "lineHeight": 6500,
+                "baseline": 4600,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": { "cel": "string(shop.total.count) + '    ENTRIES'" },
+                    "size": 2770,
+                    "fill": "#203C9B",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "padding": [3500, 1600, 3500, 8400],
+          "background": {
+            "kind": "group",
+            "id": "cap",
+            "children": [
+              {
+                "kind": "rect",
+                "id": "bar",
+                "x": 0,
+                "y": 0,
+                "width": { "cel": "box.width" },
+                "height": { "cel": "box.height" },
+                "fill": "#DDE5FC"
+              },
+              {
+                "kind": "rect",
+                "id": "labelStrip",
+                "x": 0,
+                "y": 10000,
+                "width": { "cel": "box.width" },
+                "height": { "cel": "box.height - 10000" },
+                "fill": "#F0F4FD"
+              },
+              {
+                "kind": "story",
+                "id": "head0",
+                "frames": [
+                  [3500, 11200, 24000, 3856]
+                ],
+                "lineHeight": 3856,
+                "baseline": 2844,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": "DATE",
+                    "size": 2410,
+                    "fill": "#203C9B",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "story",
+                "id": "head1",
+                "frames": [
+                  [29300, 11200, 15500, 3856]
+                ],
+                "lineHeight": 3856,
+                "baseline": 2844,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": "REF",
+                    "size": 2410,
+                    "fill": "#203C9B",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "story",
+                "id": "head2",
+                "frames": [
+                  [46100, 11200, 49000, 3856]
+                ],
+                "lineHeight": 3856,
+                "baseline": 2844,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": "DESCRIPTION",
+                    "size": 2410,
+                    "fill": "#203C9B",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "story",
+                "id": "head3",
+                "frames": [
+                  [113000, 11200, 17100, 3856]
+                ],
+                "lineHeight": 3856,
+                "baseline": 2844,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": "QTY",
+                    "size": 2410,
+                    "fill": "#203C9B",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "story",
+                "id": "head4",
+                "frames": [
+                  [137500, 11200, 17500, 3856]
+                ],
+                "lineHeight": 3856,
+                "baseline": 2844,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": "RATE",
+                    "size": 2410,
+                    "fill": "#203C9B",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "story",
+                "id": "head5",
+                "frames": [
+                  [157000, 11200, 25500, 3856]
+                ],
+                "lineHeight": 3856,
+                "baseline": 2844,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": "NET  /  CNY",
+                    "size": 2410,
+                    "fill": "#203C9B",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "footer": {
+          "kind": "row",
+          "id": "subtotal",
+          "cells": [
+            {
+              "width": {
+                "fr": 1
+              },
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "subLabel",
+                "frames": "box",
+                "lineHeight": 5500,
+                "baseline": 4100,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": "小计    /    STORE TOTAL",
+                    "size": 3000,
+                    "fill": "#FFFFFF",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": 20500,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "subQty",
+                "frames": "box",
+                "lineHeight": 5500,
+                "baseline": 4100,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": { "cel": "string(shop.total.units)" },
+                    "size": 3000,
+                    "fill": "#FFFFFF",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": 50400,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "subNet",
+                "frames": "box",
+                "lineHeight": 5500,
+                "baseline": 4100,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": { "cel": "'CNY   ' + string(shop.total.net)" },
+                    "size": 3480,
+                    "fill": "#FFFFFF",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "padding": [3500, 1800, 3500, 1800],
+          "gap": 2000,
+          "background": {
+            "kind": "rect",
+            "id": "block",
+            "x": 0,
+            "y": 0,
+            "width": { "cel": "box.width" },
+            "height": { "cel": "box.height" },
+            "fill": "#131F37"
+          }
+        },
+        "body": {
+          "kind": "row",
+          "id": "transaction",
+          "cells": [
+            {
+              "width": 23800,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "field0",
+                "frames": "box",
+                "lineHeight": 4800,
+                "baseline": 3580,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "string(tx.date)" },
+                    "size": 2990,
+                    "fill": "#485757",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": 14800,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "field1",
+                "frames": "box",
+                "lineHeight": 4800,
+                "baseline": 3580,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "tx.number" },
+                    "size": 2990,
+                    "fill": "#485757",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": {
+                "fr": 1
+              },
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "field2",
+                "frames": "box",
+                "lineHeight": 4800,
+                "baseline": 3580,
+                "direction": "auto",
+                "align": "start",
+                "spans": [
+                  {
+                    "text": { "cel": "tx.name + (tx.note == '' ? '' : '\\n')" },
+                    "size": 3440,
+                    "fill": "#131F37",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  },
+                  {
+                    "text": { "cel": "tx.note" },
+                    "size": 2810,
+                    "fill": "#485757",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": 13500,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "field3",
+                "frames": "box",
+                "lineHeight": 4800,
+                "baseline": 3580,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": { "cel": "string(tx.qty)" },
+                    "size": 3220,
+                    "fill": { "cel": "tx.qty < 0 ? '#C3452D' : '#131F37'" },
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": 22900,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "field4",
+                "frames": "box",
+                "lineHeight": 4800,
+                "baseline": 3580,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": { "cel": "string(tx.rate)" },
+                    "size": 3130,
+                    "fill": "#485757",
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "width": 25500,
+              "height": "auto",
+              "body": {
+                "kind": "story",
+                "id": "field5",
+                "frames": "box",
+                "lineHeight": 4800,
+                "baseline": 3580,
+                "direction": "auto",
+                "align": "end",
+                "spans": [
+                  {
+                    "text": { "cel": "string(tx.value)" },
+                    "size": 3310,
+                    "fill": { "cel": "tx.qty < 0 ? '#C3452D' : '#131F37'" },
+                    "language": "en",
+                    "fonts": [
+                      "han",
+                      "latin"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "padding": [3500, 1800, 3500, 1800],
+          "gap": 2000,
+          "split": "lines",
+          "background": {
+            "kind": "group",
+            "id": "detail",
+            "children": [
+              {
+                "kind": "rect",
+                "id": "zebra",
+                "x": 0,
+                "y": 0,
+                "width": { "cel": "box.width" },
+                "height": { "cel": "box.height" },
+                "fill": { "cel": "position.index % 2 == 0 ? '#FFFFFF' : '#FAFBFF'" }
+              },
+              {
+                "kind": "rect",
+                "id": "line",
+                "x": 0,
+                "y": { "cel": "box.height - 110" },
+                "width": { "cel": "box.width" },
+                "height": 110,
+                "fill": "#C9D3EB"
+              }
+            ]
+          }
+        }
+      },
+      "empty": {
+        "kind": "row",
+        "id": "empty",
+        "cells": [
+          {
+            "width": {
+              "fr": 1
+            },
+            "height": "auto",
+            "body": {
+              "kind": "story",
+              "id": "emptyMessage",
+              "frames": "box",
+              "lineHeight": 5500,
+              "baseline": 4100,
+              "direction": "auto",
+              "align": "start",
+              "spans": [
+                {
+                  "text": "No posted transactions in this period.",
+                  "size": 3000,
+                  "fill": "#132828",
+                  "language": "en",
+                  "fonts": [
+                    "han",
+                    "latin"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

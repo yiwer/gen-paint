@@ -1,0 +1,100 @@
+{
+  "version": "types/0.2",
+  "root": {
+    "record": {
+      "network": {
+        "record": {
+          "lines": {
+            "key": {
+              "id": "Line"
+            },
+            "map": {
+              "record": {
+                "number": "int"
+              }
+            },
+            "max": 1024
+          },
+          "stops": {
+            "key": {
+              "id": "Stop"
+            },
+            "map": {
+              "record": {
+                "name": "string",
+                "road": "string",
+                "metro": "bool"
+              }
+            },
+            "max": 1024
+          },
+          "patterns": {
+            "key": {
+              "id": "Pattern"
+            },
+            "map": {
+              "record": {
+                "lineId": {
+                  "id": "Line"
+                },
+                "visits": {
+                  "list": {
+                    "record": {
+                      "id": {
+                        "id": "Visit"
+                      },
+                      "seq": "int",
+                      "stopId": {
+                        "id": "Stop"
+                      }
+                    }
+                  },
+                  "max": 36
+                }
+              }
+            },
+            "max": 1024
+          }
+        }
+      },
+      "operations": {
+        "record": {
+          "byPattern": {
+            "key": {
+              "id": "Pattern"
+            },
+            "map": {
+              "record": {
+                "first": "string",
+                "last": "string",
+                "fareYuan": "int"
+              }
+            },
+            "max": 1024
+          },
+          "hotline": "string"
+        }
+      },
+      "installation": {
+        "record": {
+          "area": "string",
+          "facing": "string",
+          "patternId": {
+            "id": "Pattern"
+          },
+          "visitId": {
+            "id": "Visit"
+          },
+          "sheet": "int",
+          "sheets": "int"
+        }
+      },
+      "format": {
+        "record": {
+          "widthUm": "int",
+          "heightUm": "int"
+        }
+      }
+    }
+  }
+}

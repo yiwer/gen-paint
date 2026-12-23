@@ -1,0 +1,133 @@
+{
+  "width": 204000,
+  "slots": [
+    {
+      "id": "slot0",
+      "event": "e0",
+      "locale": "en",
+      "number": "01",
+      "hour": "10:00",
+      "feature": true
+    },
+    {
+      "id": "slot1",
+      "event": "e1",
+      "locale": "ar",
+      "number": "02",
+      "hour": "14:30",
+      "feature": false
+    },
+    {
+      "id": "slot2",
+      "event": "e2",
+      "locale": "en",
+      "number": "03",
+      "hour": "19:00",
+      "feature": false
+    },
+    {
+      "id": "slot3",
+      "event": "e3",
+      "locale": "ar",
+      "number": "04",
+      "hour": "10:00",
+      "feature": false
+    },
+    {
+      "id": "slot4",
+      "event": "e4",
+      "locale": "en",
+      "number": "05",
+      "hour": "14:30",
+      "feature": true
+    },
+    {
+      "id": "slot5",
+      "event": "e5",
+      "locale": "ar",
+      "number": "06",
+      "hour": "19:00",
+      "feature": false
+    },
+    {
+      "id": "slot6",
+      "event": "e2",
+      "locale": "fr",
+      "number": "07",
+      "hour": "10:00",
+      "feature": true
+    },
+    {
+      "id": "slot7",
+      "event": "e0",
+      "locale": "ar",
+      "number": "08",
+      "hour": "14:30",
+      "feature": false
+    },
+    {
+      "id": "slot8",
+      "event": "e4",
+      "locale": "en",
+      "number": "09",
+      "hour": "19:00",
+      "feature": false
+    }
+  ],
+  "events": {
+    "e0": {
+      "name": {
+        "zh": "夜间散步",
+        "en": "NIGHT WALK",
+        "ar": "جولة ليلية"
+      },
+      "ink": "#FA633B",
+      "hall": "STAGE 01"
+    },
+    "e1": {
+      "name": {
+        "zh": "海边的信",
+        "en": "SEA LETTERS",
+        "ar": "رسائل البحر"
+      },
+      "ink": "#ADF0C8",
+      "hall": "STAGE 02"
+    },
+    "e2": {
+      "name": {
+        "zh": "时间切片",
+        "en": "SLICES OF TIME",
+        "ar": "شرائح الزمن"
+      },
+      "ink": "#F9CD48",
+      "hall": "STAGE 03"
+    },
+    "e3": {
+      "name": {
+        "zh": "开放电台",
+        "en": "OPEN RADIO",
+        "ar": "إذاعة مفتوحة"
+      },
+      "ink": "#C1B3FF",
+      "hall": "STAGE 01"
+    },
+    "e4": {
+      "name": {
+        "zh": "纸上花园",
+        "en": "PAPER GARDEN",
+        "ar": "حديقة الورق"
+      },
+      "ink": "#F1A6DE",
+      "hall": "STAGE 02"
+    },
+    "e5": {
+      "name": {
+        "zh": "街头剧场",
+        "en": "STREET STAGE",
+        "ar": "مسرح الشارع"
+      },
+      "ink": "#81CCF4",
+      "hall": "STAGE 03"
+    }
+  }
+}

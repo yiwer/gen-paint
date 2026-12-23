@@ -1,0 +1,303 @@
+{
+  "asOf": "2026-05-01",
+  "available": true,
+  "sections": {
+    "01": "Paper goods    /    纸张文具",
+    "02": "Living    /    生活用品"
+  },
+  "products": {
+    "B04": {
+      "name": "Field Journal",
+      "zh": "装订笔记本",
+      "price": "28.90",
+      "collection": "01",
+      "rank": 1,
+      "offer": null,
+      "publish": true,
+      "info": "A cloth spine, uncoated paper and a pocket for field notes. Opens flat to a full spread for maps, sketches and observations. The last eight sheets are perforated for sharing a drawing or leaving directions. Includes a fold-out scale, numbered pages and two lengths of cotton ribbon.",
+      "form": "book",
+      "mat": "#F9E8D5",
+      "tone": "#DE482C",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#DE482C"
+        },
+        {
+          "code": "finish1",
+          "color": "#476967"
+        }
+      ]
+    },
+    "B01": {
+      "name": "Index File",
+      "zh": "文件夹",
+      "price": "19.00",
+      "collection": "01",
+      "rank": 3,
+      "offer": null,
+      "publish": true,
+      "info": "Two deep pockets and a staggered index. A sturdy cover keeps loose notes together on the move.",
+      "form": "book",
+      "mat": "#E0EBDA",
+      "tone": "#476967",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#476967"
+        },
+        {
+          "code": "finish1",
+          "color": "#2555AC"
+        },
+        {
+          "code": "finish2",
+          "color": "#E6492B"
+        }
+      ]
+    },
+    "B06": {
+      "name": "Pocket Study",
+      "zh": "随身笔记本",
+      "price": "15.50",
+      "collection": "01",
+      "rank": 4,
+      "offer": "12.00",
+      "publish": true,
+      "info": "A compact book with stitched binding for lists, colour swatches and daily observations.",
+      "form": "book",
+      "mat": "#DFE6F6",
+      "tone": "#2555AC",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#2555AC"
+        },
+        {
+          "code": "finish1",
+          "color": "#DA8733"
+        },
+        {
+          "code": "finish2",
+          "color": "#225D54"
+        },
+        {
+          "code": "finish3",
+          "color": "#132828"
+        }
+      ]
+    },
+    "B02": {
+      "name": "Weekly Grid",
+      "zh": "周记本",
+      "price": "36.80",
+      "collection": "01",
+      "rank": 2,
+      "offer": "29.90",
+      "publish": true,
+      "info": "A week on the left, an open dot grid on the right. Undated sheets make it easy to start in any season. Each signature is sewn by hand. A double fold at the back stores notes, tickets and spare cards.",
+      "form": "book",
+      "mat": "#F6E8CB",
+      "tone": "#DA8733",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#DA8733"
+        },
+        {
+          "code": "finish1",
+          "color": "#763D51"
+        }
+      ]
+    },
+    "B03": {
+      "name": "Studio Folio",
+      "zh": "图纸夹",
+      "price": "52.50",
+      "collection": "01",
+      "rank": 5,
+      "offer": null,
+      "publish": true,
+      "info": "An oversize project file for proofs and layouts. Made with a fine grain board and lined with cotton paper.",
+      "form": "book",
+      "mat": "#F0DDE0",
+      "tone": "#763D51",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#763D51"
+        },
+        {
+          "code": "finish1",
+          "color": "#E6492B"
+        },
+        {
+          "code": "finish2",
+          "color": "#DD722E"
+        }
+      ]
+    },
+    "L01": {
+      "name": "Reading Light",
+      "zh": "台灯",
+      "price": "348.00",
+      "collection": "02",
+      "rank": 1,
+      "offer": null,
+      "publish": true,
+      "info": "A spun metal shade with a wide pool of warm light. Its compact base leaves room for books and paper on a small desk.",
+      "form": "light",
+      "mat": "#FDE7C6",
+      "tone": "#E6492B",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#E6492B"
+        },
+        {
+          "code": "finish1",
+          "color": "#225D54"
+        },
+        {
+          "code": "finish2",
+          "color": "#00796E"
+        },
+        {
+          "code": "finish3",
+          "color": "#132828"
+        }
+      ]
+    },
+    "C02": {
+      "name": "Studio Cup",
+      "zh": "马克杯",
+      "price": "76.00",
+      "collection": "02",
+      "rank": 2,
+      "offer": null,
+      "publish": true,
+      "info": "A wide, steady cup with an open handle. Glazed inside and out. A quiet companion for an afternoon at the drawing table.",
+      "form": "cup",
+      "mat": "#DAE6D3",
+      "tone": "#225D54",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#225D54"
+        },
+        {
+          "code": "finish1",
+          "color": "#274BA6"
+        }
+      ]
+    },
+    "L02": {
+      "name": "Low Beam",
+      "zh": "桌面灯",
+      "price": "449.00",
+      "collection": "02",
+      "rank": 3,
+      "offer": "399.00",
+      "publish": true,
+      "info": "An angled shade directs the beam across the page. The low profile keeps the desk open to the window. Turn the dial at the base to adjust the light from a soft glow to a bright working level. A weighted foot holds the lamp steady, even at the edge of a narrow shelf.",
+      "form": "light",
+      "mat": "#DAE0F3",
+      "tone": "#274BA6",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#274BA6"
+        },
+        {
+          "code": "finish1",
+          "color": "#DD722E"
+        },
+        {
+          "code": "finish2",
+          "color": "#476967"
+        }
+      ]
+    },
+    "C01": {
+      "name": "Coffee Break",
+      "zh": "咖啡杯",
+      "price": "88.00",
+      "collection": "02",
+      "rank": 4,
+      "offer": null,
+      "publish": true,
+      "info": "Glazed stoneware with a generous handle and a satin finish. Designed for slow mornings.",
+      "form": "cup",
+      "mat": "#F7E4D6",
+      "tone": "#DD722E",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#DD722E"
+        },
+        {
+          "code": "finish1",
+          "color": "#00796E"
+        },
+        {
+          "code": "finish2",
+          "color": "#2555AC"
+        },
+        {
+          "code": "finish3",
+          "color": "#132828"
+        }
+      ]
+    },
+    "L03": {
+      "name": "Signal",
+      "zh": "书房台灯",
+      "price": "246.00",
+      "collection": "02",
+      "rank": 5,
+      "offer": null,
+      "publish": true,
+      "info": "A round shade and a slender upright. Fits a narrow bedside shelf or a crowded desk. Supplied with a braided cord.",
+      "form": "light",
+      "mat": "#D8E9DD",
+      "tone": "#00796E",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#00796E"
+        },
+        {
+          "code": "finish1",
+          "color": "#DE482C"
+        }
+      ]
+    },
+    "B07": {
+      "name": "Studio Sample",
+      "zh": "样本",
+      "price": "0.00",
+      "collection": "02",
+      "rank": 6,
+      "offer": null,
+      "publish": false,
+      "info": "Archive sample.",
+      "form": "cup",
+      "mat": "#EEEEEE",
+      "tone": "#222222",
+      "shades": [
+        {
+          "code": "finish0",
+          "color": "#222222"
+        },
+        {
+          "code": "finish1",
+          "color": "#476967"
+        },
+        {
+          "code": "finish2",
+          "color": "#763D51"
+        }
+      ]
+    }
+  }
+}

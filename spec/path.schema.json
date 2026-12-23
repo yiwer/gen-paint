@@ -1,0 +1,30 @@
+{
+  "pathCommands": {
+    "$comment": "Also require each subpath to match M (L|Q|C)+ Z?; see path.md.",
+    "type": "array", "minItems": 2, "maxItems": 8192,
+    "prefixItems": [{ "prefixItems": [{ "const": "M" }] }],
+    "allOf": [{
+      "items": {
+        "type": "array",
+        "prefixItems": [{ "type": "string" }],
+        "items": { "type": "integer", "minimum": -10000000, "maximum": 10000000 },
+        "oneOf": [
+          { "minItems": 3, "maxItems": 3, "prefixItems": [{ "enum": ["M", "L"] }] },
+          { "minItems": 5, "maxItems": 5, "prefixItems": [{ "const": "Q" }] },
+          { "minItems": 7, "maxItems": 7, "prefixItems": [{ "const": "C" }] },
+          { "minItems": 1, "maxItems": 1, "prefixItems": [{ "const": "Z" }] }
+        ]
+      }
+    }]
+  },
+  "pathStroke": {
+    "type": "object", "additionalProperties": false,
+    "required": ["color", "width", "join", "cap"],
+    "properties": {
+      "color": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+      "width": { "type": "integer", "minimum": 1, "maximum": 10000000 },
+      "join": { "enum": ["round", "bevel"] },
+      "cap": { "enum": ["butt", "round", "square"] }
+    }
+  }
+}

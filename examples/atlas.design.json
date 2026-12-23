@@ -1,0 +1,816 @@
+{
+  "version": "design/0.4",
+  "expression": "cel-core/0.2",
+  "schema": {
+    "version": "types/0.1",
+    "root": {
+      "record": {
+        "columns": "int",
+        "gap": "int",
+        "minLevel": "int",
+        "lang": "string",
+        "edition": "string",
+        "titleSize": "int",
+        "sites": {
+          "map": {
+            "record": {
+              "name": "string",
+              "translation": {
+                "map": "string",
+                "key": "string",
+                "max": 5
+              },
+              "tint": "string",
+              "edge": "string",
+              "ink": "string",
+              "accent": "string"
+            }
+          },
+          "key": {
+            "id": "Site"
+          },
+          "max": 64
+        },
+        "sessions": {
+          "list": {
+            "record": {
+              "take": "string",
+              "site": {
+                "id": "Site"
+              },
+              "time": "string",
+              "category": "string",
+              "publish": "bool",
+              "samples": {
+                "list": {
+                  "record": {
+                    "id": "string",
+                    "level": "int",
+                    "active": "bool"
+                  }
+                },
+                "max": 96
+              },
+              "tags": {
+                "list": {
+                  "record": {
+                    "key": "string",
+                    "caption": "string"
+                  }
+                },
+                "max": 3
+              }
+            }
+          },
+          "max": 500
+        }
+      }
+    }
+  },
+  "resources": {
+    "han": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/han.ttf",
+      "sha256": "bd04fe1776c5cdfbccfbdfce22da869d7089558a006acdbd6166a916b729747d"
+    },
+    "latin": {
+      "kind": "font",
+      "mediaType": "font/ttf",
+      "uri": "assets/fonts/latin.ttf",
+      "sha256": "3f927b7b801d4e9ea73616597dbd48d57c2ef1620bc6d2397505d53471f336de"
+    }
+  },
+  "components": {
+    "Card": {
+      "params": {
+        "place": {
+          "record": {
+            "name": "string",
+            "translation": {
+              "map": "string",
+              "key": "string",
+              "max": 5
+            },
+            "tint": "string",
+            "edge": "string",
+            "ink": "string",
+            "accent": "string"
+          }
+        },
+        "serial": "string",
+        "translation": "string",
+        "time": "string",
+        "samples": {
+          "list": {
+            "record": {
+              "id": "string",
+              "level": "int",
+              "active": "bool"
+            }
+          },
+          "max": 96
+        },
+        "tags": {
+          "list": {
+            "record": {
+              "key": "string",
+              "caption": "string"
+            }
+          },
+          "max": 3
+        },
+        "threshold": "int",
+        "fontSize": "int"
+      },
+      "body": {
+        "id": "soundCard",
+        "kind": "group",
+        "children": [
+          {
+            "id": "surface",
+            "kind": "rect",
+            "x": 0,
+            "y": 0,
+            "width": { "cel": "box.width" },
+            "height": { "cel": "box.height" },
+            "fill": {
+              "kind": "linear",
+              "x1": 0,
+              "x2": { "cel": "box.width" },
+              "from": { "cel": "props.place.tint" },
+              "to": { "cel": "props.place.edge" }
+            }
+          },
+          {
+            "id": "headerBar",
+            "kind": "rect",
+            "x": 0,
+            "y": 0,
+            "width": { "cel": "box.width" },
+            "height": 1180,
+            "fill": { "cel": "props.place.ink" }
+          },
+          {
+            "id": "identifier",
+            "kind": "story",
+            "frames": [
+              [
+                6000,
+                4800,
+                43000,
+                4512
+              ]
+            ],
+            "lineHeight": 4512,
+            "baseline": 3328,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": { "cel": "'TAKE    ' + props.serial" },
+                "size": 2820,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          },
+          {
+            "id": "pin",
+            "kind": "circle",
+            "cx": { "cel": "box.width - 20800" },
+            "cy": 7100,
+            "r": 1210,
+            "fill": { "cel": "props.place.ink" }
+          },
+          {
+            "id": "time",
+            "kind": "story",
+            "frames": [
+              [
+                68400,
+                4800,
+                17600,
+                4512
+              ]
+            ],
+            "lineHeight": 4512,
+            "baseline": 3328,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": { "cel": "props.time" },
+                "size": 2820,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          },
+          {
+            "id": "site",
+            "kind": "story",
+            "frames": [
+              [
+                5750,
+                12500,
+                79500,
+                13040
+              ]
+            ],
+            "lineHeight": 13040,
+            "baseline": 9617,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": { "cel": "props.place.name" },
+                "size": { "cel": "props.fontSize" },
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          },
+          {
+            "id": "translation",
+            "kind": "story",
+            "frames": [
+              [
+                6000,
+                27500,
+                78000,
+                5392
+              ]
+            ],
+            "lineHeight": 5392,
+            "baseline": 3977,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": { "cel": "props.translation" },
+                "size": 3370,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": { "cel": "props.place.ink" }
+              }
+            ]
+          },
+          {
+            "kind": "path",
+            "id": "axis",
+            "x": 6000,
+            "y": 55700,
+            "commands": [
+              [
+                "M",
+                0,
+                0
+              ],
+              [
+                "L",
+                80000,
+                0
+              ]
+            ],
+            "fill": "none",
+            "fillRule": "nonzero",
+            "stroke": {
+              "width": { "cel": "size(props.samples) > 30 ? 200 : 320" },
+              "join": "round",
+              "cap": "butt",
+              "color": { "cel": "props.place.ink" }
+            }
+          },
+          {
+            "kind": "constraints",
+            "id": "zones",
+            "children": [
+              {
+                "body": {
+                  "kind": "use",
+                  "component": "Wave",
+                  "id": "plot",
+                  "args": {
+                    "samples": { "cel": "props.samples" },
+                    "tone": { "cel": "props.place.ink" },
+                    "accent": { "cel": "props.place.accent" },
+                    "threshold": { "cel": "props.threshold" }
+                  }
+                },
+                "horizontal": {
+                  "start": 6000,
+                  "end": 6000
+                },
+                "vertical": {
+                  "start": 38400,
+                  "size": 34600
+                }
+              },
+              {
+                "body": {
+                  "kind": "repeat",
+                  "id": "descriptors",
+                  "repeat": {
+                    "list": { "cel": "props.tags" },
+                    "key": { "cel": "tag.key" },
+                    "as": "tag",
+                    "meta": "slot"
+                  },
+                  "layout": {
+                    "kind": "grid",
+                    "columns": 3,
+                    "gap": [
+                      1300,
+                      0
+                    ]
+                  },
+                  "body": {
+                    "id": "tagPlate",
+                    "kind": "group",
+                    "children": [
+                      {
+                        "id": "tagInk",
+                        "kind": "rect",
+                        "x": 0,
+                        "y": 0,
+                        "width": { "cel": "box.width" },
+                        "height": { "cel": "box.height" },
+                        "fill": { "cel": "slot.first ? props.place.ink : props.place.edge" }
+                      },
+                      {
+                        "kind": "story",
+                        "id": "tagText",
+                        "frames": "box",
+                        "lineHeight": { "cel": "box.height" },
+                        "baseline": { "cel": "box.height / 2 + 850" },
+                        "direction": "auto",
+                        "align": "center",
+                        "spans": [
+                          {
+                            "text": { "cel": "tag.caption" },
+                            "size": 2520,
+                            "language": "zh",
+                            "fonts": [
+                              "han",
+                              "latin"
+                            ],
+                            "fill": { "cel": "slot.first ? '#FFFFFF' : '#132536'" }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "horizontal": {
+                  "start": 6000,
+                  "end": 6000
+                },
+                "vertical": {
+                  "start": 78900,
+                  "size": 7550
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "Wave": {
+      "params": {
+        "samples": {
+          "list": {
+            "record": {
+              "id": "string",
+              "level": "int",
+              "active": "bool"
+            }
+          },
+          "max": 96
+        },
+        "tone": "string",
+        "accent": "string",
+        "threshold": "int"
+      },
+      "body": {
+        "kind": "repeat",
+        "id": "signal",
+        "repeat": {
+          "list": { "cel": "props.samples" },
+          "key": { "cel": "sample.id" },
+          "as": "sample",
+          "meta": "tick",
+          "where": { "cel": "sample.active && sample.level >= props.threshold" }
+        },
+        "layout": {
+          "kind": "stack",
+          "axis": "x",
+          "gap": 690
+        },
+        "body": {
+          "kind": "let",
+          "id": "measure",
+          "bindings": [
+            {
+              "as": "extent",
+              "value": { "cel": "box.height * sample.level / 100" }
+            },
+            {
+              "as": "shade",
+              "value": { "cel": "sample.level >= 80 ? props.accent : props.tone" }
+            }
+          ],
+          "body": {
+            "id": "column",
+            "kind": "group",
+            "children": [
+              {
+                "id": "wave",
+                "kind": "rect",
+                "x": 0,
+                "y": { "cel": "(box.height - extent) / 2" },
+                "width": { "cel": "box.width" },
+                "height": { "cel": "extent" },
+                "fill": { "cel": "shade" }
+              },
+              {
+                "id": "division",
+                "kind": "rect",
+                "x": 0,
+                "y": { "cel": "box.height - 320" },
+                "width": { "cel": "box.width" },
+                "height": 320,
+                "fill": { "cel": "props.tone" },
+                "when": { "cel": "tick.first || tick.last || tick.index % 5 == 0" }
+              }
+            ]
+          }
+        },
+        "empty": {
+          "kind": "story",
+          "id": "noSignal",
+          "frames": "box",
+          "lineHeight": 12000,
+          "baseline": 8200,
+          "direction": "auto",
+          "align": "center",
+          "spans": [
+            {
+              "text": "NO SIGNAL",
+              "size": 3700,
+              "language": "zh",
+              "fonts": [
+                "han",
+                "latin"
+              ],
+              "fill": "#132536"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "outputs": [
+    {
+      "id": "atlas",
+      "width": 214000,
+      "height": 262000,
+      "layout": {
+        "kind": "grid",
+        "columns": { "cel": "root.columns" },
+        "rows": 2,
+        "padding": [
+          12000,
+          49000,
+          12000,
+          23000
+        ],
+        "gap": [
+          { "cel": "root.gap" },
+          6000
+        ]
+      },
+      "background": {
+        "id": "sheet",
+        "kind": "group",
+        "children": [
+          {
+            "id": "paper",
+            "kind": "rect",
+            "x": 0,
+            "y": 0,
+            "width": { "cel": "box.width" },
+            "height": { "cel": "box.height" },
+            "fill": "#F8F6EF"
+          },
+          {
+            "id": "band",
+            "kind": "rect",
+            "x": 12000,
+            "y": 10500,
+            "width": 4100,
+            "height": 3100,
+            "fill": "#F7502E"
+          },
+          {
+            "id": "mast",
+            "kind": "story",
+            "frames": [
+              [
+                18400,
+                9600,
+                134000,
+                4768
+              ]
+            ],
+            "lineHeight": 4768,
+            "baseline": 3516,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "FIELD RECORDINGS     /     SOUND ATLAS",
+                "size": 2980,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          },
+          {
+            "id": "pagination",
+            "kind": "story",
+            "frames": [
+              [
+                151000,
+                9600,
+                51000,
+                4768
+              ]
+            ],
+            "lineHeight": 4768,
+            "baseline": 3516,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": { "cel": "'PLATE     /     ' + page.label" },
+                "size": 2980,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          },
+          {
+            "id": "rule",
+            "kind": "rect",
+            "x": 12000,
+            "y": 16900,
+            "width": 190000,
+            "height": 320,
+            "fill": "#132536"
+          },
+          {
+            "id": "title",
+            "kind": "story",
+            "frames": [
+              [
+                11400,
+                20500,
+                113000,
+                20320
+              ]
+            ],
+            "lineHeight": 20320,
+            "baseline": 14986,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "城市声景档案",
+                "size": 12700,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          },
+          {
+            "id": "subtitle",
+            "kind": "story",
+            "frames": [
+              [
+                125000,
+                24100,
+                77000,
+                9920
+              ]
+            ],
+            "lineHeight": 9920,
+            "baseline": 7316,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": "URBAN SOUNDS",
+                "size": 6200,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          },
+          {
+            "id": "date",
+            "kind": "story",
+            "frames": [
+              [
+                130000,
+                35800,
+                72000,
+                4640
+              ]
+            ],
+            "lineHeight": 4640,
+            "baseline": 3422,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": { "cel": "root.edition" },
+                "size": 2900,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          },
+          {
+            "id": "footrule",
+            "kind": "rect",
+            "x": 12000,
+            "y": 246000,
+            "width": 190000,
+            "height": 350,
+            "fill": "#132536"
+          },
+          {
+            "id": "footer",
+            "kind": "story",
+            "frames": [
+              [
+                12000,
+                249700,
+                106000,
+                4256
+              ]
+            ],
+            "lineHeight": 4256,
+            "baseline": 3139,
+            "direction": "auto",
+            "align": "start",
+            "spans": [
+              {
+                "text": "模拟数据     /     SIMULATED SIGNALS",
+                "size": 2660,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          },
+          {
+            "id": "note",
+            "kind": "story",
+            "frames": [
+              [
+                116000,
+                249700,
+                86000,
+                4256
+              ]
+            ],
+            "lineHeight": 4256,
+            "baseline": 3139,
+            "direction": "auto",
+            "align": "end",
+            "spans": [
+              {
+                "text": "NORMALIZED AMPLITUDE     0 – 100",
+                "size": 2660,
+                "language": "zh",
+                "fonts": [
+                  "han",
+                  "latin"
+                ],
+                "fill": "#132536"
+              }
+            ]
+          }
+        ]
+      },
+      "repeat": {
+        "list": { "cel": "root.sessions" },
+        "as": "take",
+        "key": { "cel": "take.take" },
+        "where": { "cel": "take.publish && take.site in root.sites" },
+        "meta": "pos"
+      },
+      "body": {
+        "kind": "let",
+        "id": "resolve",
+        "bindings": [
+          {
+            "as": "place",
+            "value": { "cel": "root.sites[take.site]" }
+          },
+          {
+            "as": "names",
+            "value": { "cel": "place.translation" }
+          },
+          {
+            "as": "translated",
+            "value": { "cel": "root.lang in names ? names[root.lang] : names['en']" }
+          }
+        ],
+        "body": {
+          "id": "record",
+          "kind": "use",
+          "component": "Card",
+          "args": {
+            "place": { "cel": "place" },
+            "serial": { "cel": "(pos.index < 9 ? '0' : '') + string(pos.index + 1)" },
+            "translation": { "cel": "translated" },
+            "time": { "cel": "take.time" },
+            "samples": { "cel": "take.samples" },
+            "tags": { "cel": "take.tags" },
+            "threshold": { "cel": "root.minLevel" },
+            "fontSize": { "cel": "root.titleSize" }
+          }
+        }
+      },
+      "empty": {
+        "id": "noSessions",
+        "kind": "story",
+        "frames": [
+          [
+            12000,
+            95000,
+            190000,
+            12160
+          ]
+        ],
+        "lineHeight": 12160,
+        "baseline": 8968,
+        "direction": "auto",
+        "align": "center",
+        "spans": [
+          {
+            "text": "没有匹配数据",
+            "size": 7600,
+            "language": "zh",
+            "fonts": [
+              "han",
+              "latin"
+            ],
+            "fill": "#132536"
+          }
+        ]
+      }
+    }
+  ]
+}
