@@ -55,7 +55,7 @@ npm test
 
 0.5 可用 `plan.evaluateViews(data)` 单独检查冻结的视图结果。[目录与月报调用代码](examples/collections.mjs)同时导出这些结果供复核。正常绘制只调用 `compose` 即可。
 
-两种计划都同步执行 `plan.compose(data)`，返回 `{paint,facts,trace}`。准备阶段捕获私有快照，重复调用不共享输入或预算。失败抛出 `DesignError`，含阶段、错误码、JSON Pointer、详情和可选实例。大文档宜使用 Worker 调度。外部文件的读取授权、二进制隔离、许可和交付事务由宿主管理。
+两种计划都同步执行 `plan.compose(data)`，返回 `{paint,facts,trace}`。准备阶段捕获私有快照，重复调用不共享输入或预算。失败抛出 `DesignError`，含阶段、错误码、JSON Pointer、详情和可选实例。出版计划只保留字体字节，排版引擎在每次调用中打开字体、返回前关闭，用完的计划直接丢弃即可。引擎内存不足时抛出 `RangeError`。大文档宜使用 Worker 调度。外部文件的读取授权、二进制隔离、许可和交付事务由宿主管理。
 
 下面的 0.1 最小示例无需资源，可直接保存为 `demo.mjs`。0.4 见[嵌套数据绑定](examples/atlas.mjs)，0.3 请从[编辑出版示例](examples/editorial.mjs)开始，0.2 见[出版示例](examples/publication.mjs)。
 

@@ -2,7 +2,7 @@ import {alias,binding,color,dimensions,fields,integer,tuple} from './core.mjs'
 import {fail} from './error.mjs'
 import {validatePath,pathBounds} from './path.mjs'
 import {compileText,place} from './story.mjs'
-import {paragraph,newBuffer} from './shaping.mjs'
+import {paragraph} from './shaping.mjs'
 
 const length=(value,env,path,min=1,max=10000000)=>binding(value,'int',env,path,n=>n>=min&&n<=max)
 const own=Object.hasOwn
@@ -78,7 +78,7 @@ export function compileInline(node,env,path,fonts,child){
     const reserved=l+r+(a?.extent??0)+(b?.extent??0)
     const available=Math.min(width-reserved,cap?cap(frame):width)
     ctx.budget.line(path)
-    const p=paragraph(text,0,styles,metrics,ctx.budget,path,newBuffer())
+    const p=paragraph(text,0,styles,metrics,ctx.budget,path)
     const line=p.fit(Number.MAX_SAFE_INTEGER)
     if(!line||!p.done()||!line.used)fail('layout','INLINE_TEXT',path+'/spans')
     const natural=line.used

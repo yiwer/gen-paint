@@ -46,48 +46,72 @@ function take(p,frame) {
   return lines
 }
 
+// To fill a gap, only the last four pieces before it may be cut shorter, and
+// columns left empty up to four pieces later belong to the same gap. Without
+// this limit, the work to avoid one gap would grow with the length of the
+// paragraph. Count pieces, not columns: one too short for a piece has no choice.
+const reach = 4
+
 // Solve a whole paragraph before committing any of its text. A locally valid
-// split can leave an impossible widow several columns later. Try longer prefixes
-// first and memoize failed suffixes. Use a stack because a story may span 512 pages.
+// split can leave an impossible widow several columns later. Try longer pieces
+// first and visit each state once. Leaving a usable column empty has to wait
+// until every other choice within reach has failed. Use a stack because a story
+// may span 512 pages.
 function solve(p,first,get,layout,path,cursor,charge) {
   const {orphans=1,widows=1} = layout
-  const stack = [], failed = new Set()
-  let index = first, cap = false, split = false
+  const seen = new Set(), usable = new Set()
+  const stack = [], gaps = []
+  let index = first, prior, cap = false, split = false
+  // Fill one column. Return its state if that completes the paragraph.
+  function visit(frame) {
+    const before = p.checkpoint()
+    // How many earlier columns hold a piece of this paragraph.
+    const placed = prior ? prior.placed+(prior.keep>0) : 0
+    const occupied = frame.owner.entry.lines.length>0 ||
+      (!!prior && prior.frame.owner===frame.owner && (prior.occupied || prior.keep>0))
+    const key = [index,before[2],+(placed>0),+occupied].join(':')
+    if (seen.has(key)) return
+    seen.add(key)
+    const lines = take(p,frame), done = p.done()
+    const state = {frame,index,prior,before,lines,occupied,placed,keep:lines.length}
+    if (done && (!placed || lines.length>=widows)) return state
+    if (lines.length) split = true
+    state.min = placed ? Math.max(orphans,widows) : orphans
+    state.keep++
+    // Never skip all frames of an empty page. Empty bands and covered
+    // columns can be crossed when another column is available.
+    state.skip = occupied || !frame.last
+    // An empty column is usable once a legal piece has fitted in it. When the
+    // text ends too early for one, the bands below it count as well. Remember
+    // the column: cutting an earlier piece short may bring up a word too wide
+    // for it, and that must not make skipping it free.
+    if (!frame.row && (done ? frame.get(widows-1) : lines.length>=state.min)) usable.add(frame)
+    state.wait = usable.has(frame)
+    stack.push(state)
+  }
   for (;;) {
     charge()
     const frame = get(index)
     if (!frame) cap = true
     else {
-      const before = p.checkpoint()
-      const prior = stack.at(-1)
-      const continuation = !!prior && (prior.continuation || prior.keep>0)
-      const occupied = frame.owner.entry.lines.length>0 ||
-        (!!prior && prior.frame.owner===frame.owner && (prior.occupied || prior.keep>0))
-      const key = [index,before[2],+continuation,+occupied].join(':')
-      if (!failed.has(key)) {
-        let lines
-        try { lines = take(p,frame) }
-        catch (error) {
-          const {output,page,node,keys} = frame.owner.entry
-          error.instance ??= {output,page,node,keys}
-          throw error
-        }
-        const state = {frame,index,before,key,lines,occupied,continuation}
-        if (p.done() && (!continuation || lines.length>=widows)) {
-          state.keep = lines.length
-          stack.push(state)
-          return stack
-        }
-        if (lines.length) split = true
-        state.min = continuation ? Math.max(orphans,widows) : orphans
-        state.keep = lines.length+1
-        // Never skip all frames of an empty page. Empty bands and covered
-        // columns can be crossed when another column is available.
-        state.skip = occupied || !frame.last
-        stack.push(state)
+      try {
+        const pieces = []
+        for (let at=visit(frame);at;at=at.prior) pieces.push(at)
+        if (pieces.length) return pieces.reverse()
+      } catch (error) {
+        const {output,page,node,keys} = frame.owner.entry
+        error.instance ??= {output,page,node,keys}
+        throw error
       }
     }
     for (;;) {
+      // Nothing within reach has filled the latest gap. Let its columns stay
+      // empty after all, in the order they were found.
+      const gap = gaps.at(-1)
+      if (gap && !(stack.at(-1)?.placed>=gap.placed-reach)) {
+        stack.push(gap.steps.shift())
+        if (!gap.steps.length) gaps.pop()
+      }
       const at = stack.at(-1)
       if (!at) {
         const error = cap ? 'FLOW_PAGE_LIMIT' : split ? 'FLOW_KEEP' : 'FLOW_STALLED'
@@ -95,16 +119,22 @@ function solve(p,first,get,layout,path,cursor,charge) {
       }
       if (--at.keep>=at.min) {
         p.restore(at.lines[at.keep-1].state)
-      } else if (at.skip) {
+      } else if (at.skip && !at.wait) {
         at.skip = false
         at.keep = 0
         p.restore(at.before)
       } else {
-        failed.add(at.key)
         stack.pop()
+        if (at.skip) {
+          at.wait = false
+          if (!(at.placed<=gaps.at(-1)?.placed+reach)) gaps.push({placed:at.placed,steps:[]})
+          gaps.at(-1).steps.push(at)
+        }
         continue
       }
       index = at.index+1
+      // The next columns keep this choice while `at` moves on to shorter ones.
+      prior = {...at}
       break
     }
   }

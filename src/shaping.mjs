@@ -1,9 +1,10 @@
 import { hb, makeBidi, graphemeSegments, Rules } from './vendor/type.mjs'
-import { verticalFont } from './vertical.mjs'
 import { punctuationIndex, adjustSpacing } from './spacing.mjs'
 import { fail } from './error.mjs'
 
 const bidi = makeBidi()
+// One buffer serves every call. shape() resets it and copies the results out.
+const buffer = new hb.Buffer()
 // Horizontal scale belongs to the shaped run only during outline construction.
 const acrossScale = new WeakMap()
 const joiningControl = /[\u200B-\u200D]/u
@@ -14,19 +15,6 @@ function equivalent(a,b) {
 const rules = new Rules()
 const script = cp => /\p{Script=Arabic}/u.test(cp) ? 'Arab' : /\p{Script=Han}/u.test(cp) ? 'Hani' :
   /\p{Script=Latin}/u.test(cp) ? 'Latn' : /[\p{Script=Common}\p{Script=Inherited}]/u.test(cp) ? '' : 'other'
-
-export function fontBook(assets) {
-  const book = new Map()
-  for (const [id,asset] of assets) {
-    if (asset.kind !== 'font') continue
-    const face = new hb.Face(new hb.Blob(asset.bytes.buffer),0)
-    const font = new hb.Font(face)
-    if (!face.upem) fail('link','FONT_FORMAT','/resources/'+id)
-    const vertical = verticalFont(face,font,id,asset.bytes)
-    book.set(id,{id,font,upem:face.upem,vertical})
-  }
-  return book
-}
 
 // Preserve the original UTF-16 offsets, including combining marks. A span boundary
 // inside a grapheme is invalid even when the two spans happen to have equal styles.
@@ -63,7 +51,7 @@ function items(text,offset,styles,levels,path,vertical) {
   return groups
 }
 
-function shape(part,text,offset,start,end,buffer,budget,path) {
+function shape(part,text,offset,start,end,budget,path) {
   const {face,style,level} = part
   const vertical = part.vertical && !style.orientation
   const {font,upem} = face
@@ -79,7 +67,7 @@ function shape(part,text,offset,start,end,buffer,budget,path) {
   buffer.setDirection(vertical ? hb.Direction.TTB : level % 2 ? hb.Direction.RTL : hb.Direction.LTR)
   if (part.script && part.script !== 'other') buffer.setScript(part.script)
   buffer.guessSegmentProperties()
-  hb.shape(vertical ? face.vertical.font : font,buffer)
+  hb.shape(vertical ? face.vertical : font,buffer)
   const output = buffer.getGlyphInfosAndPositions()
   if (prefix) for (const glyph of output) glyph.cluster -= prefix
   budget.shape(output.length,path)
@@ -164,7 +152,7 @@ function glyphShape(budget,face,style,run,g,path) {
 
 // Pre-shape once to discover unsplittable clusters. Re-shape chosen fragments
 // at real line boundaries and measure the same outlines that will be painted.
-export function paragraph(text,offset,styles,options,budget,path,buffer) {
+export function paragraph(text,offset,styles,options,budget,path) {
   const embedding = bidi.getEmbeddingLevels(text,options.direction==='auto' ? undefined : options.direction)
   const rtl = !!((embedding.paragraphs[0]?.level ?? Number(options.direction==='rtl'))%2)
   const vertical = options.writingMode==='vertical-rl'
@@ -172,7 +160,7 @@ export function paragraph(text,offset,styles,options,budget,path,buffer) {
   const advances = new Map()
   const marks = options.punctuation==='compress' ? punctuationIndex(text,offset,vertical) : null
   const measure = (group,start,end)=>{
-    const run = shape(group,text,offset,start,end,buffer,budget,path)
+    const run = shape(group,text,offset,start,end,budget,path)
     while (styles[run.span].end<=start) run.span++
     return run
   }
@@ -261,5 +249,3 @@ export function paragraph(text,offset,styles,options,budget,path,buffer) {
     checkpoint:()=>[first,gi,from,failedWidth],
     restore:state=>{[first,gi,from,failedWidth]=state}}
 }
-
-export const newBuffer = ()=>new hb.Buffer()

@@ -9,6 +9,21 @@
     {"first":4,"rest":4,"min":3,"characters":9,"lines":[3,3,3]},
     {"first":6,"rest":6,"min":2,"characters":7,"lines":[5,2]},
     {"first":2,"rest":2,"min":2,"characters":3,"error":"FLOW_KEEP"},
-    {"first":4,"rest":4,"min":2,"characters":13,"lines":[4,4,3,2]}
+    {"first":4,"rest":4,"min":2,"characters":13,"lines":[4,4,3,2]},
+    {"rule":"能收短前一框就不空过可用框","columns":[3,2,2],"min":2,"characters":6,"lines":[[2,2,2]]},
+    {"rule":"前文占用的框，余下部分不算空过","columns":[4,2,3],"before":2,"min":2,"characters":5,"lines":[[2,2,3]]},
+    {"rule":"避不开时才空过可用框","columns":[2,3],"min":2,"characters":3,"lines":[[0,3]]},
+    {"rule":"放不下合格一片的框不算空过","columns":[1,2,2],"widths":[1,1,2],"min":2,"characters":4,"lines":[[0,2,0],[0,2,0]]},
+    {"rule":"余文提前排完，框内余下行带计入行数","columns":[3,2],"widths":[1,2],"min":2,"characters":5,"lines":[[2,2]]},
+    {"rule":"曾经可用的框始终可用","columns":[3,3,2],"widths":[1,2,2],"orphans":3,"widows":2,"characters":10,"lines":[[0,3,2]]},
+    {"rule":"收短空框之前第 4 片","columns":[4,3],"min":3,"characters":15,"lines":[[3,3],[3,3],[3,0]]},
+    {"rule":"不动空框之前第 5 片","columns":[4,3,3],"min":3,"characters":18,"lines":[[4,3,3],[4,0,0],[4,0,0]]},
+    {"rule":"数已放下的片，不数经过的框","columns":[4,1,3],"min":3,"characters":12,"lines":[[3,0,3],[3,0,3]]},
+    {"rule":"同一处按搁置先后恢复","columns":[2,2],"widths":[1,2],"min":2,"characters":4,"lines":[[2,0],[2,0]]},
+    {"rule":"此后 4 片内搁置的算同一处","columns":[3,3],"widths":[1,2],"before":1,"orphans":2,"widows":3,"characters":30,"lines":[[1,2],[3,3],[3,3],[3,3]]},
+    {"rule":"第 5 片起另算一处","columns":[3,3],"widths":[2,1],"orphans":1,"widows":3,"characters":28,"lines":[[2,3],[3,3],[3,3],[0,3]]},
+    {"rule":"后起的一处先了结","columns":[1,3,3],"widths":[1,2,1],"orphans":1,"widows":3,"characters":26,"lines":[[0,1,3],[0,3,3],[0,3,3],[0,0,3]]},
+    {"rule":"到过的状态不再试","columns":[2,3,3],"widths":[3,2,1],"orphans":1,"widows":3,"characters":28,"lines":[[0,1,3],[0,3,3],[0,3,3],[0,3,0]]},
+    {"rule":"本页有无正文不同，不算同一状态","columns":[3,3,3,3],"widths":[1,1,1,2],"orphans":1,"widows":3,"characters":19,"lines":[[2,3,3,0],[3,3,0,3]]}
   ]
 }

@@ -4,7 +4,7 @@ import { fail } from './error.mjs'
 // The bundled HB_TINY supports vertical substitutions and positioning but
 // synthesizes advances and origins. Feed the actual sfnt metrics through a
 // sub-font so HarfBuzz can still apply GPOS to the substituted glyphs.
-export function verticalFont(face,base,id,bytes) {
+export function verticalFont(face,base,id,bytes,own) {
   // Read the validated sfnt directory from the plan's private byte snapshot.
   // referenceTable in the pinned binding retains a WASM blob for every lookup.
   const file = Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength)
@@ -35,7 +35,7 @@ export function verticalFont(face,base,id,bytes) {
       prev = gid
     }
   }
-  const funcs = new hb.FontFuncs()
+  const funcs = own(new hb.FontFuncs())
   funcs.setGlyphVAdvanceFunc((_,gid)=>gid<total ? -metrics.getUint16(4*Math.min(count-1,gid)) : 0)
   funcs.setGlyphVOriginFunc((_,gid)=>{
     if (gid>=total) return
@@ -43,7 +43,7 @@ export function verticalFont(face,base,id,bytes) {
     const v = vorg ? origins.get(gid) ?? vorg.getInt16(4) : (base.glyphExtents(gid)?.yBearing ?? 0)+top
     return [Math.trunc(base.glyphHAdvance(gid)/2),v]
   })
-  const font = base.subFont()
+  const font = own(base.subFont())
   font.setFuncs(funcs)
-  return {font,funcs}
+  return font
 }

@@ -7,7 +7,8 @@ import { linkResources } from './resources.mjs'
 import { fail } from './error.mjs'
 import { dynamic, fields, binding, color, identifier } from './core.mjs'
 import { pathBounds, translatePath, validatePath } from './path.mjs'
-import { compileStory, fontBook } from './story.mjs'
+import { fontBook, withFonts } from './fonts.mjs'
+import { compileStory } from './story.mjs'
 
 /** Bind immutable bytes once. A URI is never dereferenced by this package. */
 export function preparePublication(source, bytes = {}) {
@@ -28,6 +29,7 @@ export function preparePublication(source, bytes = {}) {
     if (bindings?.version==='cel-core/0.3') {
       extras.contentStack = (node,env,path)=>compileContentStack(node,env,path,ids,extras)
     }
+    extras.withFonts = work=>withFonts(fonts,work)
     extras.editorial = editorial
     extras.bindings = bindings
     extras.autoStory = (node,env,path)=>compileStory(node,env,path,fonts,null,true,false,true)

@@ -18,10 +18,26 @@ function example(options={},rows=4,extra={}) {
 }
 const plan=(...args)=>preparePublication(example(...args),{han})
 const lines = r=>r.trace.map(t=>t.lines.length)
+// Several columns on each page, given in rows and glyphs per row. An earlier
+// paragraph fills whole rows of the first one.
+const shelf = (rows,widths)=>{
+  let x=0
+  return rows.map((n,i)=>{
+    const width=widths[i]*10000, left=x
+    x+=width+2000
+    return [left,0,width,n*20000]
+  })
+}
+const pour = (rows,layout,widths=rows.map(()=>1))=>{
+  const p=plan(layout,1,{frames:shelf(rows,widths)})
+  return (n,before=0)=>p.compose((before ? '海'.repeat(before*widths[0])+'\n' : '')+'山'.repeat(n))
+    .trace.map(t=>rows.map((_,i)=>t.lines.filter(l=>l.frame===i).length))
+}
 const error = (fn,phase,code,path,page)=>assert.throws(fn,e=>{
   assert.ok(e instanceof DesignError)
   assert.equal(e.phase,phase,e.message)
-  assert.equal(e.code,code,e.message)
+  if (code instanceof RegExp) assert.match(e.code,code)
+  else assert.equal(e.code,code,e.message)
   if (path) assert.equal(e.path,path)
   if (page!==undefined) assert.equal(e.instance.page,page)
   return true
@@ -54,6 +70,13 @@ test('paragraph boundaries and explicit blank lines have unambiguous source cove
   assert.deepEqual(out.trace.map(t=>t.slice),[[0,6],[6,6]])
   assert.deepEqual(compose('').trace[0].slice,[0,0])
   assert.deepEqual(compose('山').trace[0].slice,[0,1])
+})
+
+test('an unavoidable gap neither allows another nor reopens a long paragraph',()=>{
+  assert.deepEqual(pour([1,2,2,3],{widows:2})(4),[[0,2,2,0]])
+  // Without a limit on how far back to go, this story needs over 100000 trials.
+  const pages=pour([3,9],{orphans:4,widows:3},[1,2])(2324)
+  assert.equal(pages.length,130)
 })
 
 test('page limit counts padding, and failed attempts do not mutate the next composition',()=>{
@@ -111,13 +134,14 @@ test('per-page backgrounds and the cover see only committed geometry and facts',
   }
 })
 
-test('interchange profiles select the longest globally feasible prefix of each paragraph',()=>{
+test('interchange profiles agree on the division of each paragraph',()=>{
   const vectors=JSON.parse(readFileSync(new URL('../conformance/editorial-vectors.json',import.meta.url)))
-  for(const {first,rest,min,characters,lines:expected,error:code} of vectors.flow) {
-    const p=plan({firstFrames:columns(first),widows:min,orphans:min},rest)
-    const call=()=>p.compose('山'.repeat(characters))
+  for(const {first,rest,columns:rows,widths,before,min,orphans=min,widows=min,characters,lines:expected,error:code,rule} of vectors.flow) {
+    const keep={orphans,widows}
+    const call=rows ? ()=>pour(rows,keep,widths)(characters,before)
+      : ()=>lines(plan({...keep,firstFrames:columns(first)},rest).compose('山'.repeat(characters)))
     if(code) error(call,'layout',code)
-    else assert.deepEqual(lines(call()),expected)
+    else assert.deepEqual(call(),expected,rule)
   }
 })
 
@@ -138,4 +162,47 @@ test('540 small stories agree with an independent feasible-partition enumeration
       else error(actual,'layout','FLOW_KEEP')
     }
   }
+})
+
+// The same idea over several columns per page. List every legal division in
+// preference order, longest piece first. Keep the first with the fewest gaps.
+function divide(rows,{orphans,widows},n,before=0) {
+  let best
+  function walk(i,left,taken,gaps) {
+    if(gaps>=best?.gaps) return
+    const column=i%rows.length, fresh=i>0 || !before
+    const room=rows[column]-(i ? 0 : before), first=!taken.some(Boolean)
+    const least=first ? orphans : Math.max(orphans,widows)
+    const occupied=(i===column && before>0) || taken.slice(i-column).some(Boolean)
+    for(let k=Math.min(room,left);k>=0;k--) {
+      const next=[...taken,k]
+      if(k===left) {
+        if((first || k>=widows) && !(gaps>=best?.gaps)) best={taken:next,gaps}
+      } else if(k ? k>=least : occupied || column<rows.length-1) {
+        walk(i+1,left-k,next,gaps+Number(!k && fresh && room>=(room<left ? least : widows)))
+      }
+    }
+  }
+  walk(0,n,[],0)
+  if(!best) return
+  const pages=Array.from({length:Math.ceil(best.taken.length/rows.length)},(_,p)=>
+    rows.map((_,i)=>best.taken[p*rows.length+i] ?? 0))
+  pages[0][0]+=before
+  return pages
+}
+test('multi-column stories agree with an exhaustive list of legal divisions',()=>{
+  let gaps=0
+  for(let code=0;code<64;code++) {
+    const rows=[0,2,4].map(shift=>(code>>shift&3)+1)
+    for(const [orphans,widows] of [[1,2],[2,2],[2,3],[3,1]]) {
+      const layout={orphans,widows}, run=pour(rows,layout)
+      for(let n=3;n<=8;n++) for(const before of n%2 && rows[0]>1 ? [0,1] : [0]) {
+        const expected=divide(rows,layout,n,before)
+        if(expected) assert.deepEqual(run(n,before),expected,JSON.stringify({rows,layout,n,before}))
+        else error(()=>run(n,before),'layout',/^FLOW_(KEEP|STALLED)$/)
+        if(expected?.[0].slice(0,-1).includes(0)) gaps++
+      }
+    }
+  }
+  assert.ok(gaps>100)
 })

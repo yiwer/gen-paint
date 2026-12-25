@@ -116,11 +116,17 @@ export function createPlan(source, publication) {
     compose(input = {}) {
       const {data,budget,dataset} = inputs(input)
       const facts = new Map(), results = new Map()
-      for (const out of schedule) {
-        const result = out.produce(data, facts, budget,dataset)
-        results.set(out.id,result)
-        facts.set(out.id,result.summary)
+      const produce = () => {
+        for (const out of schedule) {
+          const result = out.produce(data, facts, budget,dataset)
+          results.set(out.id,result)
+          facts.set(out.id,result.summary)
+        }
       }
+      // Only reading the input can run the caller's code, and it may compose
+      // this plan again. Open the fonts after that.
+      if (extras) extras.withFonts(produce)
+      else produce()
       const pages = [], trace = []
       for (const {id} of outputs) {
         const result = results.get(id)

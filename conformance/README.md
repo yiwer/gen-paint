@@ -34,7 +34,12 @@ python -B conformance/verify-atlas.py out/atlas --schemas --chrome
 
 ## 出版配置
 
-[编辑出版配置 0.3](../spec/editorial.md#验证)的[向量](editorial-vectors.json)给出三组样例的 UTF-16 页末位置或实例统计与数据变更预期。`flow` 向量每行一个汉字，首框容量 `first`，其余各框容量 `rest`，`min` 同时约束离框和续框，按 `characters` 个字核对每页行数或错误码。运行器见 [flow.test.mjs](../test/flow.test.mjs) 和 [editorial.test.mjs](../test/editorial.test.mjs)。
+[编辑出版配置 0.3](../spec/editorial.md#验证)的[向量](editorial-vectors.json)给出三组样例的 UTF-16 页末位置或实例统计与数据变更预期。`flow` 向量检查[段落分割](../spec/editorial.md#段落的分割规则)，有 `rule` 的各条写明所查的规则，读法见下。运行器见 [flow.test.mjs](../test/flow.test.mjs) 和 [editorial.test.mjs](../test/editorial.test.mjs)。
+
+- 正文是一段 `characters` 个汉字，核对各框行数 `lines` 或错误码 `error`。`min` 同时作 `orphans` 和 `widows`，两者也可分别给出。
+- 只给 `first`、`rest` 时每页一框，分别为首页与其余各页的行数，每行一字，`lines` 逐页列出行数。
+- 给出 `columns` 时每页都有同样的一组框，依次列出行数。`widths` 为各框每行字数，缺省为 1。`lines` 逐页列出各框行数。
+- `before` 表示正文之前另有一段前文，占去首页首框这么多行。`lines` 计入前文。
 
 [编辑出版验证器](verify-editorial.py)只用 Python 标准库即可检查已生成的页、区域、字形映射、实例与事实。`--schemas` 附加 jsonschema，`--chrome` 附加 Playwright 与 Chrome 采样。字形映射只检查可由 cmap 直接推导的单字符。[竖排对照](verify-vertical.py)另用原生 uharfbuzz 核对两种字号的簇、偏移、推进与轮廓点，和 SDK 共用 HarfBuzz 算法，独立计算坐标及取整。
 

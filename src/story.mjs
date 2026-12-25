@@ -1,7 +1,6 @@
 import { dynamic, dimensions, fields, binding, color, integer, tuple, identifier } from './core.mjs'
 import { fail } from './error.mjs'
-import { paragraph, newBuffer } from './shaping.mjs'
-export { fontBook } from './shaping.mjs'
+import { paragraph } from './shaping.mjs'
 
 const constant = value=>()=>value
 
@@ -144,10 +143,9 @@ export function compileStory(node,env,path,fonts,child,editorial,flowRoot,intrin
   })
   function* paragraphs({text,length,styles,metrics},budget) {
     if (!length) return
-    const buffer = newBuffer()
     let offset = 0
     for (const part of text.split('\n')) {
-      yield paragraph(part,offset,styles,metrics,budget,path,buffer)
+      yield paragraph(part,offset,styles,metrics,budget,path)
       offset += part.length+1
     }
   }
